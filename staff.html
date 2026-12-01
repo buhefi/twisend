@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>TWISEND Staff</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#fff8f2;--card:#fff;--ink:#141414;--mut:#666;--line:#eadfd5;--or:#FF6500;--nv:#0B1F3A;--ok:#128c4a}
+@media (prefers-color-scheme:dark){:root{--bg:#171310;--card:#221d19;--ink:#f5f1ed;--mut:#b5aca4;--line:#3a322c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Helvetica,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px 40px}
+header{background:var(--nv);color:#fff;padding:12px 14px}
+header .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:18px;letter-spacing:1px}header b span{color:var(--or)}
+.who{margin-left:auto;font-size:14px;display:flex;gap:10px;align-items:center}
+.role{background:var(--or);color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12px;text-transform:uppercase}
+button,select,input{font:inherit}
+.b{border:0;border-radius:12px;background:var(--or);color:#fff;font-weight:800;padding:10px 16px;min-height:44px;cursor:pointer}
+.b.o{background:none;border:2px solid var(--or);color:var(--or)}.b.w{background:none;border:1px solid #fff;color:#fff;padding:6px 12px;min-height:36px}
+.b.big{width:100%;min-height:52px;font-size:17px;background:var(--ok)}
+.b.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.b:disabled{opacity:.55}
+input,select{width:100%;padding:11px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+#login{max-width:420px;margin:30px auto}
+.pwrap{position:relative}.pwrap input{padding-right:48px}
+.eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--mut);display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:10px;padding:0}
+.eye:hover{color:var(--or)}.eye:focus-visible{outline:2px solid var(--or);outline-offset:-2px;color:var(--or)}
+.err{color:#d00;font-size:14px;min-height:20px;margin-top:8px}
+.bar{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0}
+@media(min-width:700px){.bar{grid-template-columns:1fr 190px 170px auto}.bar.r{grid-template-columns:1fr 190px auto}}
+.sum{display:flex;gap:8px;flex-wrap:wrap}.sum span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.sum span.need{background:#fff3e0;color:#7a3e00;border-color:#f0c48a}
+.help{background:#fff3e0;color:#7a3e00;border:1px solid #f0c48a;border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
+.grid{display:grid;gap:12px}@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+.o{margin:0}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.ref{font-size:20px;font-weight:900;letter-spacing:.3px}
+.st{border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#fff;background:#888}
+.st.pending{background:#b8860b}.st.picked_up{background:#2563eb}.st.in_transit{background:var(--or)}.st.delivered{background:var(--ok)}.st.cancelled{background:#9b1c1c}
+.steps{display:flex;gap:4px;margin:12px 0 4px}.steps i{flex:1;text-align:center;font-style:normal;font-size:11px;font-weight:800;padding:6px 2px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
+.steps i.d{background:var(--ok);border-color:var(--ok);color:#fff}.steps i.c{background:var(--or);border-color:var(--or);color:#fff}
+.sec{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.sec h4{margin:0 0 4px;font-size:12px;letter-spacing:.8px;color:var(--mut);text-transform:uppercase}
+.loc{font-size:17px;font-weight:700}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.lk{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--or);color:var(--or);font-weight:800;font-size:14px;text-decoration:none}
+.kv{font-size:14px;margin:4px 0}.kv b{display:inline-block;min-width:88px;color:var(--mut);font-weight:700}
+.det{font-size:14px;margin:2px 0}
+.money{background:var(--nv);color:#fff;border-radius:12px;padding:10px 12px;margin-top:10px}.money b{font-size:20px;color:var(--or)}
+.money small{display:block;color:#d5dcea}
+.bdn{font-size:13px;color:var(--mut);margin-top:6px}
+.tm{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:8px 0}.tm span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.act{display:grid;gap:8px;margin-top:12px}
+.act .r{display:grid;grid-template-columns:1fr auto;gap:8px}
+.hist{font-size:13px;margin-top:8px;border-left:3px solid var(--or);padding-left:10px}.hist div{margin:3px 0}
+.note{color:var(--mut);font-size:13px}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--nv);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:9;max-width:90%}
+</style></head><body>
+<header><div class="in"><b>TWI<span>SEND</span> · STAFF</b><div class="who hide" id="who"><span id="wn"></span><span class="role" id="wr"></span><button class="b w" id="lo">Log out</button></div></div></header>
+<div class="wrap">
+<div id="login" class="card"><h2 style="margin-top:0">Staff login</h2><p class="note">For TWISEND administrators and riders only.</p>
+<label for="em">Email</label><input id="em" type="email" autocomplete="username" inputmode="email">
+<label for="pw">Password</label><div class="pwrap"><input id="pw" type="password" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-label="Show password" title="Show password" aria-pressed="false"><svg id="eyeI" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div class="err" id="le" role="alert"></div><button class="b" id="lb" style="width:100%;margin-top:6px">Log in</button></div>
+<div id="app" class="hide">
+<div class="bar" id="bar"><input id="q" placeholder="Search tracking number (e.g. TWI-011226-UR1), name or phone" aria-label="Search"><select id="fs" aria-label="Status filter"><option value="">All statuses</option><option value="pending">Order received</option><option value="picked_up">Picked up</option><option value="in_transit">In transit</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select><select id="fa" aria-label="Assignment filter"><option value="">All orders</option><option value="unassigned">Needs a rider</option></select><button class="b o" id="rf">Refresh</button></div>
+<div class="sum" id="sum"></div>
+<div class="help hide" id="nor"></div>
+<p class="note" id="lu"></p>
+<div class="grid" id="list"></div>
+</div></div>
+<div class="toast hide" id="ts" role="status"></div>
+<script>
+/* Public (publishable) key only. Never put a service_role or secret key in this file. */
+var SB_URL="https://gxcqhcykdrrasxhfzmaa.supabase.co",SB_KEY="sb_publishable_8Il9Gz--ZKEtelv-sywnuw_khB2g2ah";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var S=null,ME=null,RIDERS=[],ORDERS=[],tmr=null,qt=null;
+var LAB={pending:"Order received",picked_up:"Picked up",in_transit:"In transit",delivered:"Delivered",cancelled:"Cancelled"};
+var STEP=["pending","picked_up","in_transit","delivered"],STL=["Received","Picked up","In transit","Delivered"];
+var NEXT={pending:["picked_up","Mark PICKED UP"],picked_up:["in_transit","Mark IN TRANSIT"],in_transit:["delivered","Mark DELIVERED / ARRIVED"]};
+function load(){try{S=JSON.parse(sessionStorage.getItem("tw_staff")||"null")}catch(e){S=null}}
+function save(j){S={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};try{sessionStorage.setItem("tw_staff",JSON.stringify(S))}catch(e){}}
+function clr(){S=null;try{sessionStorage.removeItem("tw_staff")}catch(e){}}
+function fmt(x){if(!x)return"";try{return new Intl.DateTimeFormat("en-KE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Africa/Nairobi"}).format(new Date(x))}catch(e){return x}}
+function toast(t){var e=$("ts");e.textContent=t;e.classList.remove("hide");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.add("hide")},4000)}
+function emsg(m){m=String(m||"");var map={not_staff:"This account is not authorised for the staff dashboard.",not_admin:"Only an administrator can do that.",not_your_order:"This order is not assigned to you.",invalid_transition:"That status change is not allowed. Riders move an order forward one step at a time.",no_change:"The order already has that status.",invalid_rider:"Please choose a valid, active rider.",order_not_found:"Order not found.",invalid_status:"Invalid status.","Could not find the function":"The database update (v4) has not been applied yet, so this feature is not available."};
+ for(var k in map)if(m.indexOf(k)>=0)return map[k];return m||"Something went wrong. Please try again."}
+function auth(path,body){return fetch(SB_URL+"/auth/v1/"+path,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error_description||j.msg||j.message||"login_failed");return j})})}
+function fresh(){if(!S)return Promise.reject(new Error("no_session"));if(Date.now()<S.exp-60000)return Promise.resolve();return auth("token?grant_type=refresh_token",{refresh_token:S.rt}).then(save)}
+function rpc(fn,body){return fresh().then(function(){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+S.at,"Content-Type":"application/json"},body:JSON.stringify(body||{})})}).then(function(r){return r.json().catch(function(){return null}).then(function(j){if(!r.ok){var e=new Error((j&&(j.message||j.hint))||("HTTP "+r.status));e.status=r.status;throw e}return j})})}
+function show(logged){$("login").classList.toggle("hide",logged);$("app").classList.toggle("hide",!logged);$("who").classList.toggle("hide",!logged)}
+var EYE='<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',EYEX='<path d="M17.9 17.9A10.9 10.9 0 0112 19C5 19 1 12 1 12a18.5 18.5 0 015.1-5.9M9.9 4.2A10.7 10.7 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.2 3.2M14.1 14.1a3 3 0 11-4.2-4.2"/><path d="M1 1l22 22"/>';
+function pwShow(on){$("pw").type=on?"text":"password";var t=on?"Hide password":"Show password";$("eye").setAttribute("aria-label",t);$("eye").title=t;$("eye").setAttribute("aria-pressed",on?"true":"false");$("eyeI").innerHTML=on?EYEX:EYE}
+$("eye").onclick=function(){pwShow($("pw").type=="password")};
+function out(msg){clearInterval(tmr);clr();ME=null;show(false);$("pw").value="";pwShow(false);$("le").textContent=msg||""}
+function start(){return rpc("staff_me").then(function(m){ME=m;$("wn").textContent=m.full_name;$("wr").textContent=m.role;show(true);
+  var adm=m.role=="admin";$("fa").classList.toggle("hide",!adm);$("bar").classList.toggle("r",!adm);
+  var p=adm?rpc("staff_list_riders").then(function(r){RIDERS=r||[]}):Promise.resolve();return p.then(function(){return refresh()})}).then(function(){clearInterval(tmr);tmr=setInterval(function(){if(!document.hidden)refresh(true)},20000)})
+ .catch(function(e){out(/not_staff/.test(e.message)?emsg(e.message):(e.message=="no_session"?"":emsg(e.message)))})}
+$("lb").onclick=function(){var em=$("em").value.trim(),pw=$("pw").value;if(!em||!pw){$("le").textContent="Enter your email and password.";return}
+ $("lb").disabled=true;$("le").textContent="";
+ auth("token?grant_type=password",{email:em,password:pw}).then(function(j){save(j);$("pw").value="";pwShow(false);return start()}).catch(function(e){$("le").textContent=/invalid|credentials|login/i.test(e.message)?"Wrong email or password.":e.message}).then(function(){$("lb").disabled=false})};
+["em","pw"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key=="Enter")$("lb").click()})});
+$("lo").onclick=function(){out("")};
+/* ---- data ---- */
+function refresh(quiet){var body={p_search:$("q").value.trim()||null,p_status:$("fs").value||null};if(ME&&ME.role=="admin"&&$("fa").value)body.p_assignment=$("fa").value;
+ return rpc("staff_list_orders",body).then(function(o){ORDERS=o||[];draw();$("lu").textContent="Updated "+new Date().toLocaleTimeString("en-KE",{hour12:false,timeZone:"Africa/Nairobi"})+" · refreshes every 20 seconds"},function(e){if(e.status==401){out("Your session expired. Please log in again.");return}if(!quiet)toast(emsg(e.message))})}
+$("rf").onclick=function(){refresh()};$("fs").onchange=function(){refresh()};$("fa").onchange=function(){refresh()};
+$("q").addEventListener("input",function(){clearTimeout(qt);qt=setTimeout(refresh,400)});
+/* ---- order details (works with the new structured columns, and with older orders that only have a text description) ---- */
+function digits(p){var d=String(p||"").replace(/\D/g,"");if(d.indexOf("0")==0)d="254"+d.slice(1);return d}
+function parse(o){var lines=String(o.item_description||"").split(" | ").filter(Boolean),items=[],pay="",bd=[],inD=false,rn=o.receiver_name||"",rp=o.receiver_phone||"";
+ lines.forEach(function(l){if(/^Service fee/i.test(l)){pay=l;inD=false}else if(/^Details:/i.test(l)){inD=true;bd.push(l.replace(/^Details:\s*/i,""))}
+  else if(inD){bd.push(l)}else if(/^Receiver:/i.test(l)){var m=/^Receiver:\s*(.*?)\s+-\s+([+\d][\d\s+-]*)$/.exec(l);if(m){if(!rn)rn=m[1];if(!rp)rp=m[2]}else if(!rn)rn=l.replace(/^Receiver:\s*/i,"")}
+  else if(/^Contact on arrival:/i.test(l)){if(!rn)rn=l.replace(/^Contact on arrival:\s*/i,"")}else items.push(l)});
+ if(o.fare_details)bd=String(o.fare_details).split(" | ").filter(Boolean);
+ return{items:items,pay:pay,bd:bd,rn:rn,rp:rp}}
+function maps(loc){return"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(loc+", Nairobi, Kenya")}
+function callBtns(name,phone,label){var d=digits(phone);return'<div class="kv"><b>'+label+'</b>'+esc(name||"—")+'</div>'+(d.length>=9?'<div class="row2"><a class="lk" href="tel:+'+esc(d)+'">📞 +'+esc(d)+'</a><a class="lk" href="https://wa.me/'+esc(d)+'" target="_blank" rel="noopener">WhatsApp</a></div>':"")}
+function stepper(st){var idx=STEP.indexOf(st);if(st=="cancelled")return'<div class="steps"><i style="background:#9b1c1c;border-color:#9b1c1c;color:#fff">CANCELLED</i></div>';
+ return'<div class="steps">'+STEP.map(function(k,i){return'<i class="'+(i<idx||st=="delivered"?"d":i==idx?"c":"")+'">'+STL[i]+'</i>'}).join("")+'</div>'}
+function card(o){var P=parse(o),rider=ME.role=="rider",unas=!o.rider_id;
+ var h='<div class="card o" data-id="'+esc(o.id)+'"><div class="top"><div><div class="ref">'+esc(o.booking_ref||"—")+'</div><div class="note">Booked '+esc(fmt(o.created_at))+(o.customer_bookings?' · customer booking #'+esc(o.customer_bookings):"")+'</div></div><span class="st '+esc(o.status)+'">'+esc(LAB[o.status]||o.status)+'</span></div>'+stepper(o.status);
+ h+='<div class="sec"><h4>Pick-up</h4><div class="loc">'+esc(o.pickup)+'</div><div class="row2"><a class="lk" href="'+esc(maps(o.pickup))+'" target="_blank" rel="noopener">📍 Open in Maps</a></div></div>';
+ h+='<div class="sec"><h4>Drop-off / destination</h4><div class="loc">'+esc(o.dropoff)+'</div><div class="row2"><a class="lk" href="'+esc(maps(o.dropoff))+'" target="_blank" rel="noopener">📍 Open in Maps</a></div></div>';
+ h+='<div class="sec"><h4>'+(o.errand_type?"Errand: "+esc(o.errand_type):"Items / task")+'</h4>'+(P.items.length?P.items.map(function(l){return'<div class="det">'+esc(l)+'</div>'}).join(""):'<div class="det note">No extra details</div>')+'</div>';
+ h+='<div class="sec"><h4>Contacts</h4>'+callBtns(o.customer_name?o.customer_name+" ("+(o.customer_type||"")+")":"","  "+(o.customer_phone||""),"Customer")+(P.rn||P.rp?callBtns(P.rn,P.rp,o.errand_type?"Contact on arrival":"Receiver"):"")+'</div>';
+ h+='<div class="money"><small>'+(o.fare_kes==null?"":"Fare shown to the customer")+'</small><b>'+(o.fare_kes==null?"—":"KSh "+Number(o.fare_kes).toLocaleString("en-KE"))+'</b>'+(o.distance_km!=null?'<small>Distance: '+esc(o.distance_km)+' km</small>':"")+(P.pay?'<small>'+esc(P.pay)+'</small>':"")+'</div>';
+ if(P.bd.length)h+='<div class="bdn">'+P.bd.map(esc).join("<br>")+'</div>';
+ h+='<div class="tm"><span>Received '+esc(fmt(o.created_at))+'</span>'+(o.assigned_at?'<span>Assigned '+esc(fmt(o.assigned_at))+'</span>':"")+(o.picked_up_at&&o.status!="pending"?'<span>Picked up '+esc(fmt(o.picked_up_at))+'</span>':"")+(o.in_transit_at&&(o.status=="in_transit"||o.status=="delivered")?'<span>In transit '+esc(fmt(o.in_transit_at))+'</span>':"")+(o.delivered_at&&o.status=="delivered"?'<span>Delivered '+esc(fmt(o.delivered_at))+'</span>':"")+'</div>';
+ if(!rider)h+='<div class="kv"><b>Rider</b>'+(o.rider_name?esc(o.rider_name)+(o.rider_phone?' · '+esc(o.rider_phone):""):'<span style="color:#b8860b;font-weight:800">Not assigned</span>')+'</div>';
+ h+='<div class="act">';
+ if(rider){var n=NEXT[o.status];if(n)h+='<button class="b big" data-a="set" data-id="'+esc(o.id)+'" data-s="'+n[0]+'">'+n[1]+'</button>'}
+ else{h+='<div class="r"><select data-r="'+esc(o.id)+'" aria-label="Rider"><option value="">'+(RIDERS.length?"Unassigned":"No riders yet")+'</option>'+RIDERS.map(function(r){return'<option value="'+esc(r.user_id)+'"'+(r.user_id==o.rider_id?" selected":"")+'>'+esc(r.full_name)+'</option>'}).join("")+'</select><button class="b o" data-a="asg" data-id="'+esc(o.id)+'">'+(unas?"Assign":"Re-assign")+'</button></div>'+
+  '<div class="r"><select data-st="'+esc(o.id)+'" aria-label="Status override">'+Object.keys(LAB).map(function(k){return'<option value="'+k+'"'+(k==o.status?" selected":"")+'>'+LAB[k]+'</option>'}).join("")+'</select><button class="b" data-a="stat" data-id="'+esc(o.id)+'">Override status</button></div>'}
+ h+='<button class="b o sm" data-a="hist" data-id="'+esc(o.id)+'">Show history</button><div class="hist hide" data-h="'+esc(o.id)+'"></div></div></div>';
+ return h}
+function draw(){var c={},un=0;ORDERS.forEach(function(o){c[o.status]=(c[o.status]||0)+1;if(!o.rider_id&&o.status!="delivered"&&o.status!="cancelled")un++});
+ $("sum").innerHTML='<span>'+ORDERS.length+' orders</span>'+(ME.role=="admin"&&un?'<span class="need">Need a rider: '+un+'</span>':"")+Object.keys(LAB).filter(function(k){return c[k]}).map(function(k){return'<span>'+LAB[k]+': '+c[k]+'</span>'}).join("");
+ var nr=$("nor");if(ME.role=="admin"&&!RIDERS.length){nr.innerHTML="<b>No riders have been added yet.</b> Orders can only be assigned to riders. Create the rider in Supabase → Authentication → Add user, then add a row to the <code>staff</code> table with role <code>rider</code>. Until then, you can update any order yourself with “Override status”.";nr.classList.remove("hide")}else nr.classList.add("hide");
+ if(!ORDERS.length){$("list").innerHTML='<div class="card o note">'+(ME.role=="rider"?"No orders are assigned to you right now. Your admin assigns jobs to you, and they appear here.":"No orders found.")+'</div>';return}
+ $("list").innerHTML=ORDERS.map(card).join("")}
+$("list").onclick=function(e){var b=e.target.closest("button[data-a]");if(!b)return;var id=b.dataset.id,a=b.dataset.a,cd=b.closest(".card"),p;
+ if(a=="hist"){var hb=cd.querySelector("[data-h]");if(!hb.classList.contains("hide")){hb.classList.add("hide");b.textContent="Show history";return}
+  b.disabled=true;rpc("staff_order_history",{p_order:id}).then(function(r){hb.innerHTML=(r||[]).map(function(x){return'<div><b>'+esc(LAB[x.status]||x.status)+'</b> · '+esc(fmt(x.at))+' · '+esc(x.by?x.by+" ("+x.role+")":"system")+(x.note?'<br><i>“'+esc(x.note)+'”</i>':"")+'</div>'}).join("")||'<div class="note">No history yet.</div>';hb.classList.remove("hide");b.textContent="Hide history"},function(er){toast(emsg(er.message))}).then(function(){b.disabled=false});return}
+ if(a=="set"){if(!confirm(b.textContent.trim()+"?"))return;p=function(){return rpc("staff_set_status",{p_order:id,p_status:b.dataset.s})}}
+ else if(a=="asg"){var v=cd.querySelector("[data-r]").value;p=function(){return rpc("staff_assign_rider",{p_order:id,p_rider:v||null})}}
+ else{var s=cd.querySelector("[data-st]").value,cur=(ORDERS.filter(function(x){return x.id==id})[0]||{}).status;if(s==cur){toast("The order already has that status.");return}
+  var note=prompt("Override status to “"+LAB[s]+"”.\nReason (optional, saved in the order history):","");if(note===null)return;
+  p=function(){var body={p_order:id,p_status:s};if(note.trim())body.p_note=note.trim();return rpc("staff_set_status",body).catch(function(er){if(body.p_note&&/Could not find the function/i.test(er.message)){delete body.p_note;toast("Saved without the note: the database update (v4) is not applied yet.");return rpc("staff_set_status",body)}throw er})}}
+ b.disabled=true;p().then(function(){toast("Saved. The customer's tracking page updates automatically.");return refresh(true)},function(er){toast(emsg(er.message))}).then(function(){b.disabled=false})};
+load();if(S)start();
+</script></body></html>
