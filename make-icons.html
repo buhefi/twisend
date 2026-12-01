@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>TWISEND icon maker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:system-ui,sans-serif;max-width:560px;margin:32px auto;padding:0 16px;color:#1f2937}
+h1{font-size:22px}p{line-height:1.5}
+.row{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap;margin:20px 0}
+canvas{border:1px solid #e5e7eb;border-radius:12px;background:#fff}
+button{background:#f97316;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px}
+button:hover{background:#ea580c}
+small{color:#6b7280}
+</style></head><body>
+<h1>TWISEND icon maker</h1>
+<p>Click each button to download the PNG, then upload both files next to <b>index.html</b> in your GitHub repo (same folder as <b>manifest.json</b>).</p>
+<div class="row">
+  <div><canvas id="c192" width="192" height="192"></canvas><br><button id="b192">Download icon-192.png</button></div>
+  <div><canvas id="c512" width="512" height="512" style="width:192px;height:192px"></canvas><br><button id="b512">Download icon-512.png</button></div>
+</div>
+<small>The artwork is drawn full-bleed with the logo inside the central safe zone, so it also works as a round or rounded "maskable" icon on Android.</small>
+<script>
+function draw(cv){
+  var s=cv.width,x=cv.getContext("2d");
+  var g=x.createLinearGradient(0,0,s,s);g.addColorStop(0,"#fb923c");g.addColorStop(1,"#ea580c");
+  x.fillStyle=g;x.fillRect(0,0,s,s);
+  // white "T" built from a bar and a stem
+  x.fillStyle="#fff";
+  var bw=s*.46,bh=s*.1,bx=(s-bw)/2,by=s*.25;
+  rr(x,bx,by,bw,bh,bh/2);
+  rr(x,s/2-bh/2,by,bh,s*.3,bh/2);
+  // arrow pointing right under the T ("here to there")
+  x.strokeStyle="#fff";x.lineWidth=s*.045;x.lineCap="round";x.lineJoin="round";
+  var ay=s*.68;
+  x.beginPath();x.moveTo(s*.3,ay);x.lineTo(s*.7,ay);x.stroke();
+  x.beginPath();x.moveTo(s*.6,ay-s*.07);x.lineTo(s*.7,ay);x.lineTo(s*.6,ay+s*.07);x.stroke();
+  // small wordmark
+  x.fillStyle="#fff";x.textAlign="center";x.font="800 "+Math.round(s*.085)+"px system-ui,Arial,sans-serif";
+  x.fillText("TWISEND",s/2,s*.87);
+}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();x.fill()}
+function save(id,name){
+  document.getElementById(id).toBlob(function(b){
+    var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  },"image/png");
+}
+draw(document.getElementById("c192"));draw(document.getElementById("c512"));
+document.getElementById("b192").onclick=function(){save("c192","icon-192.png")};
+document.getElementById("b512").onclick=function(){save("c512","icon-512.png")};
+</script></body></html>
