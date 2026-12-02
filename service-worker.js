@@ -1,5 +1,5 @@
 /* TWISEND service worker – network-first for static files, never touches live data. */
-const CACHE = "twisend-static-v2";
+const CACHE = "twisend-static-v3";
 // Customer files only. staff.html is intentionally not pre-cached (staff open it in the browser).
 const PRECACHE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-192.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 
@@ -30,6 +30,8 @@ self.addEventListener("fetch", function (e) {
   if (url.origin !== self.location.origin) return;
   if (/supabase\.(co|in)$|railway\.app$/.test(url.hostname)) return;
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
+  // Staff app files belong to the separate TWISEND Staffs app (staff-sw.js, cache "twisend-staffs-cache-v1"): never cache or serve them here.
+  if (/\/(staff\.html|staff-sw\.js|staff-manifest\.json)$/.test(url.pathname)) return;
 
   // 3. Our own static files: network first, cache only as an offline fallback.
   e.respondWith(

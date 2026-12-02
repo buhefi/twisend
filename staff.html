@@ -87,6 +87,7 @@ label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
 <div id="login" class="card"><h2 style="margin-top:0">Staff login</h2><p class="note">For TWISEND administrators, riders and staff only.</p>
 <label for="em">Email</label><input id="em" type="email" autocomplete="username" inputmode="email">
 <label for="pw">Password</label><div class="pwrap"><input id="pw" type="password" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-label="Show password" title="Show password" aria-pressed="false"><svg id="eyeI" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<label class="ck" style="display:flex;align-items:center;gap:8px;margin:12px 0 0;font-weight:700"><input id="kp" type="checkbox" checked style="width:22px;min-height:0;height:22px;accent-color:var(--or)"> Keep me signed in on this device</label>
 <div class="err" id="le" role="alert"></div><button class="b" id="lb" style="width:100%;margin-top:6px">Log in</button></div>
 <div id="app" class="hide">
 <div class="tabs hide" id="tabs"><button type="button" class="on" id="tbo">Orders</button><button type="button" id="tbt">Team</button><button type="button" id="tbb">Ad Banners</button></div>
@@ -126,7 +127,7 @@ label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
 <button type="button" class="b" id="bu" style="width:100%;margin-top:8px">Upload banner</button></div>
 <h2 style="font-size:18px;margin:18px 0 0">Your banners</h2>
 <div class="bnl" id="bl2"></div>
-</div></div>
+</div></div></div>
 <div class="toast hide" id="ts" role="status"></div>
 <script>
 /* Public (publishable) key only. Never put a service_role or secret key in this file. */
@@ -137,9 +138,10 @@ var S=null,ME=null,RIDERS=[],ORDERS=[],tmr=null,qt=null;
 var LAB={pending:"Order received",picked_up:"Picked up",in_transit:"In transit",delivered:"Delivered",cancelled:"Cancelled"};
 var STEP=["pending","picked_up","in_transit","delivered"],STL=["Received","Picked up","In transit","Delivered"];
 var NEXT={pending:["picked_up","Mark PICKED UP"],picked_up:["in_transit","Mark IN TRANSIT"],in_transit:["delivered","Mark DELIVERED / ARRIVED"]};
-function load(){try{S=JSON.parse(sessionStorage.getItem("tw_staff")||"null")}catch(e){S=null}}
-function save(j){S={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};try{sessionStorage.setItem("tw_staff",JSON.stringify(S))}catch(e){}}
-function clr(){S=null;try{sessionStorage.removeItem("tw_staff")}catch(e){}}
+function keepOn(){try{return localStorage.getItem("tw_staff_keep")==="1"}catch(e){return false}}
+function load(){S=null;try{S=JSON.parse(localStorage.getItem("tw_staff")||sessionStorage.getItem("tw_staff")||"null")}catch(e){S=null}}
+function save(j){S={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};try{var st=keepOn()?localStorage:sessionStorage,ot=keepOn()?sessionStorage:localStorage;st.setItem("tw_staff",JSON.stringify(S));ot.removeItem("tw_staff")}catch(e){}}
+function clr(){S=null;try{sessionStorage.removeItem("tw_staff");localStorage.removeItem("tw_staff")}catch(e){}}
 function fmt(x){if(!x)return"";try{return new Intl.DateTimeFormat("en-KE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Africa/Nairobi"}).format(new Date(x))}catch(e){return x}}
 function toast(t){var e=$("ts");e.textContent=t;e.classList.remove("hide");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.add("hide")},4000)}
 function emsg(m){m=String(m||"");var map={not_staff:"This account is not authorised for the staff dashboard.",not_admin:"Only an administrator can do that.",too_many:"Too many orders at once. Narrow the filter and try again.",not_your_order:"This order is not assigned to you.",invalid_transition:"That status change is not allowed. Riders move an order forward one step at a time.",no_change:"The order already has that status.",invalid_rider:"Please choose an active team member.",cannot_change_self:"You cannot deactivate or demote your own account.",last_admin:"There must always be at least one active admin.",no_auth_user:"No login exists for that email yet. Enter a password to create it, or add the user in Supabase → Authentication first.",invalid_role:"Choose admin, rider or staff.",invalid_name:"Enter the full name (2 to 100 characters).",staff_not_found:"Team member not found.",order_not_found:"Order not found.",invalid_status:"Invalid status.","Could not find the function":"A database update is missing. Run the latest SQL file (staff_team.sql) in the Supabase SQL editor."};
@@ -233,7 +235,7 @@ function start(){return rpc("staff_me").then(function(m){ME=m;$("wn").textConten
  .catch(function(e){out(/not_staff/.test(e.message)?emsg(e.message):(e.message=="no_session"?"":emsg(e.message)))})}
 $("lb").onclick=function(){var em=$("em").value.trim(),pw=$("pw").value;if(!em||!pw){$("le").textContent="Enter your email and password.";return}
  $("lb").disabled=true;$("le").textContent="";
- auth("token?grant_type=password",{email:em,password:pw}).then(function(j){save(j);$("pw").value="";pwShow(false);return start()}).catch(function(e){$("le").textContent=/invalid|credentials|login/i.test(e.message)?"Wrong email or password.":e.message}).then(function(){$("lb").disabled=false})};
+ auth("token?grant_type=password",{email:em,password:pw}).then(function(j){try{localStorage.setItem("tw_staff_keep",$("kp").checked?"1":"0")}catch(e){}save(j);$("pw").value="";pwShow(false);return start()}).catch(function(e){$("le").textContent=/invalid|credentials|login/i.test(e.message)?"Wrong email or password.":e.message}).then(function(){$("lb").disabled=false})};
 ["em","pw"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key=="Enter")$("lb").click()})});
 $("lo").onclick=function(){out("")};
 /* ---- data ---- */
