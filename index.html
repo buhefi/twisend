@@ -471,6 +471,7 @@ function jf(path,opt,ms){var c=window.AbortController?new AbortController():null
 function msgOf(j){if(!j)return"";var m=j.error||j.message||j.detail||j.msg;if(m&&typeof m=="object")m=m.message||"";return typeof m=="string"?m.slice(0,160):""}
 function fail(o){var j=o.j||{};return{status:o.r.status,msg:msgOf(j),ra:+(j.retryAfterSeconds||j.retryAfter||j.cooldownSeconds||o.r.headers.get("Retry-After"))||0}}
 function errTxt(e){if(e&&e.net)return"Could not reach the verification service (network error, or the server did not allow this site). Check your connection and try again.";
+ if(e&&e.status==422&&e.msg)return e.msg;
  var d={400:"The phone number was not accepted.",401:"Not authorised.",403:"The request was refused by the server.",404:"The verification service was not found.",429:"Too many requests. Please wait before trying again.",502:"The SMS provider could not deliver the code. Please try again shortly.",503:"Verification is temporarily unavailable. Please try again shortly."},s=e&&e.status;
  return(d[s]||"The request failed.")+(e&&e.msg?" Server says: “"+e.msg+"”.":"")+" (HTTP "+s+")"}
 function finish(u){user=u;if(sbOn())sb("register_customer",{p_full_name:u.n,p_phone:u.p,p_customer_type:"individual"}).catch(function(){});try{localStorage.setItem("tw_user",JSON.stringify(u))}catch(e){}enter();if(pend){var f=pend;pend=null;f()}else sc("home")}
