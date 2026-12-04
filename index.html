@@ -468,12 +468,12 @@ function intl(p){return "254"+norm(p).slice(1)}
 function em(e){return(e&&e.message)?e.message:"error"}
 function jf(path,opt,ms){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},ms||15000);opt=opt||{};if(c)opt.signal=c.signal;
  return fetch(OTP_API.replace(/\/$/,"")+path,opt).then(function(r){clearTimeout(t);return r.text().then(function(x){var j=null;try{j=JSON.parse(x)}catch(e){}return{r:r,j:j}})},function(){clearTimeout(t);var er=new Error("net");er.net=true;throw er})}
-function msgOf(j){if(!j)return"";var m=j.error||j.message||j.detail||j.msg;if(m&&typeof m=="object")m=m.message||"";return typeof m=="string"?m.slice(0,160):""}
+function msgOf(j){if(!j)return"";var m=j.error||j.message||j.detail||j.msg;if(m&&typeof m=="object")m=m.message||"";return typeof m=="string"?m.slice(0,240):""}
 function fail(o){var j=o.j||{};return{status:o.r.status,msg:msgOf(j),ra:+(j.retryAfterSeconds||j.retryAfter||j.cooldownSeconds||o.r.headers.get("Retry-After"))||0}}
-function errTxt(e){if(e&&e.net)return"Could not reach the verification service (network error, or the server did not allow this site). Check your connection and try again.";
+function errTxt(e){if(e&&e.net)return"Could not reach the verification service. Please check your internet connection and try again.";
  if(e&&e.status==422&&e.msg)return e.msg;
- var d={400:"The phone number was not accepted.",401:"Not authorised.",403:"The request was refused by the server.",404:"The verification service was not found.",429:"Too many requests. Please wait before trying again.",502:"The SMS provider could not deliver the code. Please try again shortly.",503:"Verification is temporarily unavailable. Please try again shortly."},s=e&&e.status;
- return(d[s]||"The request failed.")+(e&&e.msg?" Server says: “"+e.msg+"”.":"")+" (HTTP "+s+")"}
+ var d={400:"The phone number was not accepted.",401:"Not authorised.",403:"The request was refused by the server.",404:"The verification service was not found.",422:"We could not send a code to this number.",429:"Too many requests. Please wait before trying again.",502:"The SMS provider could not deliver the code. Please try again shortly.",503:"Verification is temporarily unavailable. Please try again shortly."},s=e&&e.status,m=e&&e.msg?String(e.msg).trim():"";
+ return m||d[s]||"Something went wrong. Please try again."}
 function finish(u){user=u;if(sbOn())sb("register_customer",{p_full_name:u.n,p_phone:u.p,p_customer_type:"individual"}).catch(function(){});try{localStorage.setItem("tw_user",JSON.stringify(u))}catch(e){}enter();if(pend){var f=pend;pend=null;f()}else sc("home")}
 function ph(p){var n=norm(p);return OTP_PHONE_FMT=="e164"?"+254"+n.slice(1):OTP_PHONE_FMT=="intl"?"254"+n.slice(1):n}
 function phs(){return(cand&&cand.sp)||ph(cand.p)}
@@ -523,7 +523,7 @@ $("ovb").onclick=function(){var c=bx.map(function(e){return e.value}).join("");
  $("ovb").disabled=true;$("oer").textContent="";
  post("verify",{phone:phs(),code:c}).then(function(j){if(j.verified!==true)throw{status:200,wrong:true};$("ovb").disabled=false;clearInterval(cdt);clearInterval(edt);var u={n:cand.n,p:cand.p};if(!PREVIEW)u.v=cand.p;finish(u)}).catch(function(e){$("ovb").disabled=false;var s=e&&e.status;
   if(e&&(e.net||s>=500||s==429||(s&&!e.wrong&&s!=200&&[400,401,403,404,410,422].indexOf(s)<0))){if(s==429)tries=5;$("oer").textContent=errTxt(e);return}
-  tries++;clearBoxes();$("oer").textContent=tries>=5?"Too many wrong attempts. Tap Resend code to get a new code.":"That code is not correct or has expired. Please try again."+(e&&e.msg?" Server says: “"+e.msg+"”.":"")+(s?" (HTTP "+s+")":"")})};
+  tries++;clearBoxes();$("oer").textContent=tries>=5?"Too many wrong attempts. Tap Resend code to get a new code.":(e&&e.msg?e.msg:"That code is not correct or has expired. Please try again.")})};
 $("rgp").addEventListener("input",function(){clearTimeout(pct);pct=setTimeout(chk,700)});
 $("rgb").onclick=function(){var n=$("rgn").value.trim(),p=$("rgp").value.trim();
  if(n.length<2){$("rge").textContent="Please enter your full name.";return}
