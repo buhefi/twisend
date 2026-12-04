@@ -493,7 +493,9 @@ var bx=[];
   e.addEventListener("keydown",function(k){if(k.key=="Backspace"&&!e.value&&i>0){bx[i-1].focus();bx[i-1].value=""}if(k.key=="ArrowLeft"&&i>0)bx[i-1].focus();if(k.key=="ArrowRight"&&i<5)bx[i+1].focus();if(k.key=="Enter")$("ovb").click()});
   e.addEventListener("paste",function(k){var d=(k.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);if(!d)return;k.preventDefault();for(var j=0;j<6;j++)bx[j].value=d[j]||"";bx[Math.min(d.length,5)].focus()})})})();
 function clearBoxes(){bx.forEach(function(e){e.value=""});bx[0].focus()}
-function cool(s){clearInterval(cdt);$("ors").disabled=true;var n=s;$("ors").textContent="Resend code in "+n+"s";cdt=setInterval(function(){n--;if(n<=0){clearInterval(cdt);$("ors").disabled=false;$("ors").textContent="Resend code"}else $("ors").textContent="Resend code in "+n+"s"},1000)}
+function cool(s,fn){clearInterval(cdt);var n=Math.max(1,Math.round(s));$("ors").disabled=true;
+ function paint(){$("ors").textContent="Resend code in "+n+"s";if(fn)$("ot1").textContent=fn(n)}
+ paint();cdt=setInterval(function(){n--;if(n<=0){clearInterval(cdt);$("ors").disabled=false;$("ors").textContent="Resend code";if(fn)$("ot1").textContent=fn(0)}else paint()},1000)}
 function showUnavail(msg){clearInterval(edt);$("oex").textContent="";$("ot1").textContent="We could not send a verification code to "+cand.p+" (+"+intl(cand.p)+").";
  $("ost").className="";$("ost").style.cssText="background:#fff3e0;color:#7a3e00;border:1px solid #f0c48a;border-radius:12px;padding:10px;font-weight:700;font-size:14px;margin:8px 0";
  $("ost").textContent=msg;
@@ -504,12 +506,12 @@ function sendCode(){$("ost").className="hide";$("osk").classList.add("hide");bx.
   if(!s.en){showUnavail("Phone verification is switched off on the server right now. Please try again later or WhatsApp us on 0716 773 258.");return}
   if(s.ph)cand.sp=s.ph;
   if(s.ver){$("ot1").textContent="✅ "+cand.p+" is already verified.";bx.forEach(function(e){e.disabled=true});$("ovb").disabled=true;$("ors").textContent="Verified";setTimeout(function(){finish({n:cand.n,p:cand.p,v:cand.p})},900);return}
-  if(s.cd>0){$("ot1").textContent="A code was sent to "+cand.p+" (+"+intl(cand.p)+") a moment ago. Enter it below, or resend in "+s.cd+" seconds.";cool(s.cd);bx[0].focus();return}
+  if(s.cd>0){cool(s.cd,function(n){return"A code was sent to "+cand.p+" (+"+intl(cand.p)+") a moment ago. Enter it below"+(n>0?", or resend in "+n+" second"+(n==1?"":"s")+".":", or tap Resend code.")});bx[0].focus();return}
   $("ot1").textContent="Sending a 6-digit code to "+cand.p+" (+"+intl(cand.p)+")…";
   return post("send",{phone:phs()}).then(function(j){
    if(j.sent!==true)throw{status:200,msg:"Unexpected response from the server"};
    if(typeof j.phone=="string"&&j.phone)cand.sp=j.phone;
-   $("ot1").textContent=(PREVIEW?"Preview: this is how the message will look. ":"")+"We’ve sent a 6-digit code to "+cand.p+" (+"+intl(cand.p)+"). Enter it below.";expiry(+j.expiresInSeconds||0);cool(30);bx[0].focus()})
+   $("ot1").textContent=(PREVIEW?"Preview: this is how the message will look. ":"")+"We’ve sent a 6-digit code to "+cand.p+" (+"+intl(cand.p)+"). Enter it below.";expiry(+j.expiresInSeconds||0);cool(60);bx[0].focus()})
  }).catch(function(e){showUnavail(errTxt(e));if(e&&e.status==429)cool(e.ra||60)})}
 function startOtp(){tries=0;cand.sp=null;clearBoxes();$("opv").classList.toggle("hide",!PREVIEW);$("opv").textContent=PREVIEW?"PREVIEW ONLY: no SMS is sent and any 6 digits are accepted. This is not secure.":"";sc("otp");sendCode()}
 $("ors").onclick=function(){tries=0;clearBoxes();sendCode()};
