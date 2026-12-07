@@ -1,0 +1,3 @@
+# TWISEND: every crawler, including Googlebot and Googlebot-Image, may fetch the homepage and the icon files.
+User-agent: *
+Allow: /
