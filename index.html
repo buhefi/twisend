@@ -213,6 +213,7 @@ body.hasib{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .stg li.cur .ic{background:var(--card);border-color:var(--or);color:var(--or);box-shadow:0 0 0 4px rgba(255,101,0,.18)}
 .stg b{display:block;font-size:16px}.stg small{display:block;color:var(--mut);font-size:13px}
 .stg .st{font-weight:800;font-size:12px;letter-spacing:.5px}.stg li.done .st{color:#0b7a3a}.stg li.cur .st{color:var(--or)}
+#trl{text-align:left}#trl .lvh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.lvs{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:999px;padding:5px 11px;background:#eef1f5;color:#4b5563}.lvs i{width:8px;height:8px;border-radius:50%;background:#9ca3af;flex:none}.lvs.live{background:#e7f8ee;color:#0f7a3d}.lvs.live i{background:#16a34a;animation:lvp 1.6s infinite}.lvs.off{background:#fff4e5;color:#8a5200}.lvs.off i{background:#f59e0b}@keyframes lvp{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}100%{box-shadow:0 0 0 9px rgba(22,163,74,0)}}.lvm{height:300px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e9eef3;margin:0 0 10px;position:relative;z-index:0}.lvm .leaflet-control-attribution{font-size:10px}.lvr{display:grid;gap:6px;font-size:14px}.lvr span{display:flex;gap:8px;align-items:flex-start}.lvk{width:12px;height:12px;border-radius:50%;flex:none;margin-top:4px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}.rdot{width:20px;height:20px;border-radius:50%;background:var(--or);border:3px solid #fff;box-sizing:border-box;box-shadow:0 1px 4px rgba(0,0,0,.35);animation:rdp 1.8s infinite}.rdot.stale{background:#9ca3af;animation:none}@keyframes rdp{0%{box-shadow:0 0 0 0 rgba(255,101,0,.5),0 1px 4px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 14px rgba(255,101,0,0),0 1px 4px rgba(0,0,0,.35)}}@media (prefers-reduced-motion:reduce){.lvs.live i,.rdot{animation:none}}
 .canc{background:#fdecec;color:#9b1c1c;border:1px solid #f3b6b6;border-radius:12px;padding:10px;font-weight:700;margin-top:10px}
 
 /* ===== v5: homepage-first polish ===== */
@@ -374,7 +375,7 @@ body.hasib{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 </div>
 <div id="track" class="col hide"><button class="go o" id="trbk" style="margin:0 0 4px">← Back</button><h1 class="pt">TRACK YOUR <span>PARCEL</span></h1><p class="note" style="font-size:15px">Enter the tracking number from your booking confirmation. Status is updated by your rider and our team. For anything urgent, message us on WhatsApp 0716 773 258.</p>
 <div class="card"><label for="trn">Tracking number</label><div class="row" style="grid-template-columns:1fr auto"><input id="trn" placeholder="e.g. TWI-011226-UR1" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="go" id="trb" style="margin:0">TRACK</button></div><div class="err" id="tre" role="alert"></div></div>
-<div class="card hide" id="trr"></div></div>
+<div class="card hide" id="trl" aria-live="polite"></div><div class="card hide" id="trr"></div></div>
 <div id="pricing" class="col wide hide"><button class="go o" data-n="home" style="margin:0 0 4px">← Back</button><h1 class="pt">PRICING</h1><p class="note">Simple, clear prices. Your exact price is calculated when you book.</p><div id="prc"></div>
 <div class="pbt"><button class="btn" data-b="parcel" style="background:var(--or)">BOOK YOUR DELIVERY</button><button class="btn g" data-n="talk">REQUEST A CUSTOM QUOTE</button></div></div>
 <div id="talk" class="col wide hide"><button class="go o" data-n="home" style="margin:0 0 4px">← Back</button><h1 class="pt">GET IN <span>TOUCH</span></h1><p class="note" style="font-size:15px">Have a question, need assistance or want a custom delivery quote? We’re here to help.</p>
@@ -440,7 +441,7 @@ $("abk").onclick=function(){pend=null;sc("home")};$("sn").onclick=function(){boo
 
 $("w").innerHTML=WB.map(function(r,i){return'<option value="'+i+'">'+r[0]+" · KSh "+r[1].toLocaleString("en-KE")+'</option>'}).join("");
 function okPhone(p){return/^(\+?254|0)[17]\d{8}$/.test(p.replace(/[\s-]/g,""))}
-var role="individual",prof={role:"individual",biz:"",loc:"",saved:false},errType="Shop & Market Pickups",distKm=null,dTok=0,dTm=null,dCache={},distApprox=false;
+var role="individual",prof={role:"individual",biz:"",loc:"",saved:false},errType="Shop & Market Pickups",distKm=null,dTok=0,dTm=null,dCache={},distApprox=false,distGeo=null;
 var ERRT=["Shop & Market Pickups","Shopping & Restocks","Parcel & Matatu Pickups","Documents & Pharmacy Runs","Other errands (etc.)"];
 var ROLEL={individual:"Individual",shop:"Shop",wholesaler:"Wholesaler"};
 function kes(x){return "KSh "+Math.round(x).toLocaleString("en-KE")}
@@ -500,7 +501,7 @@ function distNow(){clearTimeout(dTm);if(mode!="p")return;
  distKm=null;distState="loading";$("dst").textContent="⏳ Calculating distance…";$("dmt").textContent="";calc();
  dTm=setTimeout(function(){var tok=++dTok;
   geo(p).then(function(gp){return geo(d).then(function(gd){return{gp:gp,gd:gd}})}).then(function(g){return route(g.gp.c,g.gd.c).then(function(r){return{g:g,r:r}})})
-  .then(function(o){if(tok!=dTok)return;var km=Math.round(o.r.km*10)/10;distKm=km;distApprox=o.r.approx;distState="ok";dKey=p+"|"+d;
+  .then(function(o){if(tok!=dTok)return;var km=Math.round(o.r.km*10)/10;distKm=km;distApprox=o.r.approx;distState="ok";dKey=p+"|"+d;distGeo={k:p+"|"+d,p:o.g.gp.c,d:o.g.gd.c};
    $("dmt").textContent="📍 Pick-up matched: "+o.g.gp.n+"  →  Drop-off matched: "+o.g.gd.n;
    $("dst").textContent=(o.r.approx?"Approximate distance: about ":"Road distance: ")+km+" km"+(o.r.approx?" (map route unavailable, estimated in a straight line). ":". ")+"Final distance is confirmed on WhatsApp."+(km>60?" That looks far. Please check the pick-up and drop-off locations.":"");calc()})
   .catch(function(){if(tok!=dTok)return;distKm=null;distApprox=false;distState="fail";$("dmt").textContent="";$("dst").textContent="We could not work out the distance automatically (location not found, or the map service is busy). We will confirm the distance charges with you on WhatsApp. You can still book.";calc()})},900)}
@@ -642,8 +643,9 @@ $("send").onclick=function(){
   $("send").disabled=false;$("send").textContent="Review and send to WhatsApp";$("book").classList.add("hide");$("done").classList.remove("hide");$("done").scrollIntoView({behavior:"smooth"})};
  if(!sbOn()){fin(null,"Online booking storage is not connected yet: paste your Supabase Project URL and publishable key in the site file. This order was NOT saved online, so please send it on WhatsApp.");return}
  var key=JSON.stringify(pay);if(key==lastKey&&lastRef){fin(lastRef);return}
+ var gk=(!er&&distGeo&&distGeo.k===v("pk")+"|"+v("dp"))?distGeo:null;
  $("send").disabled=true;$("send").textContent="Saving your booking…";
- sb("create_booking",pay).catch(function(e){if(/Could not find the function|PGRST202/i.test(String(e&&e.message)))return sb("create_booking",old8);throw e}).then(function(ref){lastKey=key;lastRef=ref;fin(ref)}).catch(function(e){fin(null,"We could not save this booking online ("+sbErr(e)+"). Please still send it on WhatsApp so we get it.")});};
+ sb("create_booking",pay).catch(function(e){if(/Could not find the function|PGRST202/i.test(String(e&&e.message)))return sb("create_booking",old8);throw e}).then(function(ref){lastKey=key;lastRef=ref;fin(ref);attachGeo(ref,gk)}).catch(function(e){fin(null,"We could not save this booking online ("+sbErr(e)+"). Please still send it on WhatsApp so we get it.")});};
 $("ed3").onclick=function(){$("done").classList.add("hide");$("book").classList.remove("hide");go("book")};
 $("cp2").onclick=function(){var ok=function(){$("cm").textContent="Copied. Paste it in WhatsApp chat 0716 773 258 and send."};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(ok,fb)}else fb();
@@ -705,9 +707,77 @@ function doTrack(manual){var v=$("trn").value.trim().toUpperCase().replace(/\s/g
  if(!/^TWI-\d{6}-(?:[A-Z]{2}\d{1,6}[A-Z]?|O\d{1,6})$/.test(v)){if(manual){$("tre").textContent="Please enter a valid tracking number, for example TWI-011226-UR1.";$("trr").classList.add("hide");trStop()}return}
  if(!sbOn()){$("tre").textContent="Tracking is not connected yet.";return}
  if(manual){$("tre").textContent="";$("trb").disabled=true;$("trb").textContent="…"}
- if(TR.ref!==v){TR.ref=v;trStop()}
- return sb("track_parcel",{p_ref:v}).then(function(j){var d=new Date();trRender(j,new Intl.DateTimeFormat("en-KE",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Africa/Nairobi"}).format(d))},function(){if(manual){$("trr").classList.add("hide");$("tre").textContent="We could not check the status right now. Please check your connection and try again."}})
+ if(TR.ref!==v){TR.ref=v;trStop();lvReset()}
+ return sb("track_parcel",{p_ref:v}).then(function(j){var d=new Date();trRender(j,new Intl.DateTimeFormat("en-KE",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Africa/Nairobi"}).format(d));lvTick(j)},function(){if(manual){$("trr").classList.add("hide");$("tre").textContent="We could not check the status right now. Please check your connection and try again."}})
   .then(function(){$("trb").disabled=false;$("trb").textContent="TRACK"})}
+/* ===== Live rider map (track_parcel_live: needs tracking number + booking phone) =====
+   Shown only while the parcel is picked up / in transit. Map files load only when needed. */
+function attachGeo(ref,g){if(!ref||!g||!user||!sbOn())return;sb("attach_booking_coords",{p_ref:ref,p_phone:user.p,p_pickup_lat:g.p[1],p_pickup_lng:g.p[0],p_dropoff_lat:g.d[1],p_dropoff_lng:g.d[0]}).catch(function(){})}
+var LV={},LF=null,LFU="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/",LVRM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+function lfLoad(){if(LF)return Promise.resolve(LF);if(lfLoad.p)return lfLoad.p;
+ lfLoad.p=new Promise(function(res,rej){var c=document.createElement("link");c.rel="stylesheet";c.href=LFU+"leaflet.css";document.head.appendChild(c);
+  var x=document.createElement("script");x.src=LFU+"leaflet.js";x.onload=function(){if(window.L&&window.L.map){LF=window.L.noConflict();res(LF)}else{lfLoad.p=null;rej()}};x.onerror=function(){lfLoad.p=null;x.remove();rej()};document.head.appendChild(x)});return lfLoad.p}
+function lvReset(){clearInterval(LV.tk);cancelAnimationFrame(LV.af);if(LV.map)try{LV.map.remove()}catch(e){}LV={phone:LV.phone||""};var b=$("trl");b.innerHTML="";b.classList.add("hide")}
+function lvHide(){var ph=LV.phone;lvReset();LV.phone=ph}
+function lvPhone(){return LV.phone||(!LV.bad&&user&&user.p)||""}
+function lvAsk(err){LV.asking=true;var b=$("trl");clearInterval(LV.tk);cancelAnimationFrame(LV.af);if(LV.map)try{LV.map.remove()}catch(e){}LV.map=LV.rm=LV.pk=LV.dp=null;LV.built=false;
+ b.innerHTML='<b>See your rider on the map</b><p class="note" style="margin:4px 0 10px">Your parcel is on its way. For your privacy, enter the phone number used to book it to see the live map.</p><div class="row" style="grid-template-columns:1fr auto"><input id="trp" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0712 345 678" aria-label="Phone number used to book"><button class="go" id="trpb" style="margin:0">SHOW MAP</button></div><div class="err" id="trpe" role="alert">'+esc(err||"")+'</div>';
+ b.classList.remove("hide")}
+$("trl").addEventListener("click",function(e){if(e.target&&e.target.id=="trpb")lvSubmit()});
+$("trl").addEventListener("keydown",function(e){if(e.target&&e.target.id=="trp"&&e.key=="Enter")lvSubmit()});
+function lvSubmit(){var p=$("trp").value.trim();if(!okPhone(p)){$("trpe").textContent="Enter a valid Kenyan phone number, e.g. 0712 345 678.";return}
+ LV.phone=norm(p);LV.asking=false;$("trpb").disabled=true;lvFetch(true)}
+function lvTick(j){if(!j||!j.found||j.cancelled||(j.status!="picked_up"&&j.status!="in_transit")){lvHide();return}
+ LV.st=j.status;if(!lvPhone()){if(!LV.asking)lvAsk();return}
+ if(LV.asking)return;
+ if(document.hidden||$("track").classList.contains("hide"))return;
+ lvFetch(false)}
+function lvFetch(manual){var ph=lvPhone(),ref=TR.ref;if(!ph||!ref||LV.busy)return;LV.busy=true;
+ sb("track_parcel_live",{p_ref:ref,p_phone:ph}).then(function(r){LV.busy=false;if(ref!==TR.ref)return;
+  if(!r||!r.found){if(LV.phone){LV.phone="";lvAsk("That phone number does not match this booking. Use the number the parcel was booked with.")}else{LV.bad=true;lvAsk()}return}
+  if(!r.live){lvHide();return}
+  lvRender(r)},function(){LV.busy=false;if(manual&&$("trpb")){$("trpb").disabled=false;$("trpe").textContent="We could not load the map right now. Please check your connection and try again."}else if(LV.map||LV.built)lvChip()})}
+function lvAgo(a){return a<60?a+"s":a<3600?Math.floor(a/60)+" min":Math.floor(a/3600)+" h "+Math.floor(a%3600/60)+" min"}
+function lvAge(){return LV.age==null?null:LV.age+Math.max(0,Math.round((Date.now()-LV.t0)/1000))}
+function lvChip(){var c=$("lvs");if(!c)return;var a=lvAge(),cls,txt,stage=LV.st=="picked_up"?"has been picked up":"is in transit";
+ if(a==null){cls="off";txt="Live location not available yet"}
+ else if(a<60){cls="live";txt="Live · updated "+a+"s ago"}
+ else if(a<300){cls="";txt="Location paused · last seen "+lvAgo(a)+" ago"}
+ else{cls="off";txt="Live location unavailable · last seen "+lvAgo(a)+" ago"}
+ c.className="lvs "+cls;c.lastChild.textContent=txt;
+ var n=$("lvn");if(n)n.textContent=a==null?"Your parcel "+stage+". The rider's position will appear here as soon as their phone shares it.":a<60?"":a<300?"The rider's phone has not sent a new position for a moment (weak signal or screen off). Your parcel "+stage+".":"We have not received the rider's position for a while. Your parcel "+stage+" and the status above still updates. For anything urgent, WhatsApp 0716 773 258.";
+ var d=document.querySelector("#lvm .rdot");if(d)d.classList.toggle("stale",a==null||a>=60)}
+function lvRender(r){var b=$("trl"),rd=r.rider||{};LV.st=r.status;
+ if(!LV.built){LV.built=true;LV.user=false;
+  b.innerHTML='<div class="lvh"><b>Live delivery map</b><span class="lvs" id="lvs"><i></i><span></span></span></div><div class="lvm" id="lvm" role="img" aria-label="Map showing pick-up, drop-off and your rider"></div><div class="lvr"><span><i class="lvk" style="background:#16a34a"></i><span><b>Pick-up:</b> '+esc(r.pickup.label||"")+'</span></span><span><i class="lvk" style="background:#FF6500"></i><span><b>Drop-off:</b> '+esc(r.dropoff.label||"")+'</span></span><span id="lvrn"></span></div><p class="note" id="lvu" style="margin:10px 0 0"></p><p class="note" id="lvn" style="margin:6px 0 0"></p>';
+  b.classList.remove("hide");
+  lfLoad().then(function(){if(!LV.built||!$("lvm"))return;lvMap(r)},function(){var m=$("lvm");if(m)m.outerHTML='<p class="note" style="margin:0 0 10px">The map could not load on this connection. Live status is still shown above.</p>'})}
+ LV.age=rd.age_seconds==null?null:+rd.age_seconds;LV.t0=Date.now();
+ LV.pos=rd.lat!=null&&rd.lng!=null?[+rd.lat,+rd.lng]:null;
+ $("lvrn").innerHTML=rd.name?'<i class="lvk" style="background:#FF6500;border-radius:4px"></i><span><b>Rider:</b> '+esc(rd.name)+'</span>':"";
+ $("lvu").textContent=rd.updated_at?"Last updated "+new Intl.DateTimeFormat("en-KE",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Africa/Nairobi"}).format(new Date(rd.updated_at))+" (Nairobi time)":"";
+ lvChip();clearInterval(LV.tk);LV.tk=setInterval(function(){if(!document.hidden)lvChip()},1000);
+ LV.r=r;if(LV.map)lvUpdate()}
+function lvPin(pt){return pt&&pt.lat!=null&&pt.lng!=null?Promise.resolve([+pt.lat,+pt.lng]):pt&&pt.label?geo(pt.label).then(function(g){return[g.c[1],g.c[0]]},function(){return null}):Promise.resolve(null)}
+function lvMap(r){var m=LF.map("lvm",{zoomControl:true,attributionControl:true,scrollWheelZoom:false}).setView([-1.286,36.82],12);LV.map=m;
+ LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,subdomains:"abc",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+ m.on("dragstart",function(){LV.user=true});
+ Promise.all([lvPin(r.pickup),lvPin(r.dropoff)]).then(function(p){if(LV.map!==m)return;
+  if(p[0])LV.pk=LF.circleMarker(p[0],{radius:8,color:"#fff",weight:3,fillColor:"#16a34a",fillOpacity:1}).addTo(m).bindTooltip("Pick-up");
+  if(p[1])LV.dp=LF.circleMarker(p[1],{radius:8,color:"#fff",weight:3,fillColor:"#FF6500",fillOpacity:1}).addTo(m).bindTooltip("Drop-off");
+  LV.fit=false;lvUpdate()})}
+function lvUpdate(){var m=LV.map;if(!m)return;
+ if(LV.pos){if(!LV.rm){LV.rm=LF.marker(LV.pos,{icon:LF.divIcon({className:"",html:'<div class="rdot"></div>',iconSize:[20,20],iconAnchor:[10,10]}),keyboard:false,zIndexOffset:1000}).addTo(m).bindTooltip("Your rider")}else lvMove(LV.pos)}
+ else if(LV.rm){m.removeLayer(LV.rm);LV.rm=null}
+ lvChip();
+ if(!LV.user){var pts=[LV.pk&&LV.pk.getLatLng(),LV.dp&&LV.dp.getLatLng(),LV.pos&&LF.latLng(LV.pos)].filter(Boolean);
+  if(!LV.fit&&pts.length>1){m.fitBounds(LF.latLngBounds(pts),{padding:[36,36],maxZoom:16});LV.fit=true}
+  else if(!LV.fit&&pts.length==1){m.setView(pts[0],15);LV.fit=pts.length>1}
+  else if(LV.fit&&LV.pos&&!m.getBounds().pad(-0.1).contains(LV.pos))m.panTo(LV.pos)}}
+function lvMove(to){var mk=LV.rm,from=mk.getLatLng();cancelAnimationFrame(LV.af);
+ if(LVRM||document.hidden||from.distanceTo(to)>3000){mk.setLatLng(to);return}
+ var t0=performance.now(),D=1200;(function f(t){var k=Math.min(1,(t-t0)/D);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;mk.setLatLng([from.lat+(to[0]-from.lat)*k,from.lng+(to[1]-from.lng)*k]);if(k<1)LV.af=requestAnimationFrame(f)})(t0)}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&TR.ref&&LV.built&&!$("track").classList.contains("hide"))doTrack(false)});
 $("trb").onclick=function(){doTrack(true)};
 $("trn").addEventListener("keydown",function(e){if(e.key=="Enter")doTrack(true)});
 $("trbk").onclick=function(){sc(user?"home":"auth")};
