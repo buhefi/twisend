@@ -513,10 +513,10 @@ function intl(p){return "254"+norm(p).slice(1)}
 function em(e){return(e&&e.message)?e.message:"error"}
 function jf(path,opt,ms){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},ms||15000);opt=opt||{};if(c)opt.signal=c.signal;
  return fetch(OTP_API.replace(/\/$/,"")+path,opt).then(function(r){clearTimeout(t);return r.text().then(function(x){var j=null;try{j=JSON.parse(x)}catch(e){}return{r:r,j:j}})},function(){clearTimeout(t);var er=new Error("net");er.net=true;throw er})}
-function msgOf(j){if(!j)return"";var m=j.error||j.message||j.detail||j.msg;if(m&&typeof m=="object")m=m.message||"";return typeof m=="string"?m.slice(0,160):""}
-function fail(o){var j=o.j||{};return{status:o.r.status,msg:msgOf(j),ra:+(j.retryAfterSeconds||j.retryAfter||j.cooldownSeconds||o.r.headers.get("Retry-After"))||0}}
+function msgOf(j){if(!j)return"";var m=j.error||j.message||j.detail||j.msg;if(m&&typeof m=="object")m=m.message||"";return typeof m=="string"?m.slice(0,240):""}
+function fail(o){var j=o.j||{};return{status:o.r.status,code:j.code||"",msg:msgOf(j),ra:+(j.retryAfterSeconds||j.retryAfter||j.cooldownSeconds||o.r.headers.get("Retry-After"))||0}}
 function errTxt(e){if(e&&e.net)return"Could not reach the verification service (network error, or the server did not allow this site). Check your connection and try again.";
- if(e&&e.status==422&&e.msg)return e.msg;
+ if(e&&e.msg&&(e.status==422||e.status==429))return e.msg;
  var d={400:"The phone number was not accepted.",401:"Not authorised.",403:"The request was refused by the server.",404:"The verification service was not found.",429:"Too many requests. Please wait before trying again.",502:"The SMS provider could not deliver the code. Please try again shortly.",503:"Verification is temporarily unavailable. Please try again shortly."},s=e&&e.status;
  return(d[s]||"The request failed.")+(e&&e.msg?" Server says: “"+e.msg+"”.":"")+" (HTTP "+s+")"}
 function finish(u){user=u;if(sbOn())sb("register_customer",{p_full_name:u.n,p_phone:u.p,p_customer_type:"individual"}).catch(function(){});try{localStorage.setItem("tw_user",JSON.stringify(u))}catch(e){}enter();if(pend){var f=pend;pend=null;f()}else sc("home")}
@@ -524,7 +524,7 @@ function ph(p){var n=norm(p);return OTP_PHONE_FMT=="e164"?"+254"+n.slice(1):OTP_
 function phs(){return(cand&&cand.sp)||ph(cand.p)}
 function post(path,body){if(PREVIEW){return Promise.resolve(path=="status"?{enabled:true,phone:body.phone,verified:false,cooldownSeconds:0}:path=="send"?{sent:true,phone:body.phone,expiresInSeconds:300}:{verified:true,phone:body.phone})}
  return jf("/"+path,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)}).then(function(o){if(!o.r.ok)throw fail(o);return o.j||{}})}
-function probe(p){return post("status",{phone:ph(p)}).then(function(j){return{en:j.enabled!==false,ph:(typeof j.phone=="string"&&j.phone)?j.phone:null,ver:j.verified===true,cd:Math.max(0,+j.cooldownSeconds||0)}})}
+function probe(p){return post("status",{phone:ph(p)}).then(function(j){return{en:j.enabled!==false,ph:(typeof j.phone=="string"&&j.phone)?j.phone:null,ver:j.verified===true,cd:Math.max(0,+j.cooldownSeconds||0),blk:j.blocked===true,ra:Math.max(0,+j.retryAfterSeconds||0)}})}
 var pct=null;
 function setAsn(t){var e=$("asn");if(t){e.textContent="⚠️ "+t;e.classList.remove("hide")}else e.classList.add("hide")}
 function chk(){var p=($("rgp").value||"").trim();if(PREVIEW||!okPhone(p)){setAsn("");return Promise.resolve()}
@@ -541,15 +541,17 @@ function clearBoxes(){bx.forEach(function(e){e.value=""});bx[0].focus()}
 function cool(s,fn){clearInterval(cdt);var n=Math.max(1,Math.round(s));$("ors").disabled=true;
  function paint(){$("ors").textContent="Resend code in "+n+"s";if(fn)$("ot1").textContent=fn(n)}
  paint();cdt=setInterval(function(){n--;if(n<=0){clearInterval(cdt);$("ors").disabled=false;$("ors").textContent="Resend code";if(fn)$("ot1").textContent=fn(0)}else paint()},1000)}
-function showUnavail(msg){clearInterval(edt);$("oex").textContent="";$("ot1").textContent="We could not send a verification code to "+cand.p+" (+"+intl(cand.p)+").";
+var orsMode="";
+function showUnavail(msg,mode){clearInterval(cdt);orsMode=mode=="change"?"change":"";clearInterval(edt);$("oex").textContent="";$("ot1").textContent="We could not send a verification code to "+cand.p+" (+"+intl(cand.p)+").";
  $("ost").className="";$("ost").style.cssText="background:#fff3e0;color:#7a3e00;border:1px solid #f0c48a;border-radius:12px;padding:10px;font-weight:700;font-size:14px;margin:8px 0";
  $("ost").textContent=msg;
- bx.forEach(function(e){e.disabled=true});$("ovb").disabled=true;$("osk").classList.toggle("hide",!OTP_ALLOW_SKIP);$("ors").disabled=false;$("ors").textContent="Try again"}
-function sendCode(){$("ost").className="hide";$("osk").classList.add("hide");bx.forEach(function(e){e.disabled=false});$("ovb").disabled=false;$("oer").textContent="";$("oex").textContent="";
+ bx.forEach(function(e){e.disabled=true});$("ovb").disabled=true;$("osk").classList.toggle("hide",!OTP_ALLOW_SKIP);$("ors").disabled=(mode=="later");$("ors").textContent=mode=="later"?"Try again later":mode=="change"?"Change number":"Try again"}
+function sendCode(){orsMode="";$("ost").className="hide";$("osk").classList.add("hide");bx.forEach(function(e){e.disabled=false});$("ovb").disabled=false;$("oer").textContent="";$("oex").textContent="";
  $("ot1").textContent="Checking the verification service…";$("ors").disabled=true;$("ors").textContent="Please wait…";
  return probe(cand.p).then(function(s){
   if(!s.en){showUnavail("Phone verification is switched off on the server right now. Please try again later or WhatsApp us on 0716 773 258.");return}
   if(s.ph)cand.sp=s.ph;
+  if(s.blk){var mm=Math.max(1,Math.ceil(s.ra/60));showUnavail("Too many code requests for this number. Please try again in about "+mm+" minute"+(mm==1?"":"s")+".","later");return}
   if(s.ver){$("ot1").textContent="✅ "+cand.p+" is already verified.";bx.forEach(function(e){e.disabled=true});$("ovb").disabled=true;$("ors").textContent="Verified";setTimeout(function(){finish({n:cand.n,p:cand.p,v:cand.p})},900);return}
   if(s.cd>0){cool(s.cd,function(n){return"A code was sent to "+cand.p+" (+"+intl(cand.p)+") a moment ago. Enter it below"+(n>0?", or resend in "+n+" second"+(n==1?"":"s")+".":", or tap Resend code.")});bx[0].focus();return}
   $("ot1").textContent="Sending a 6-digit code to "+cand.p+" (+"+intl(cand.p)+")…";
@@ -557,9 +559,9 @@ function sendCode(){$("ost").className="hide";$("osk").classList.add("hide");bx.
    if(j.sent!==true)throw{status:200,msg:"Unexpected response from the server"};
    if(typeof j.phone=="string"&&j.phone)cand.sp=j.phone;
    $("ot1").textContent=(PREVIEW?"Preview: this is how the message will look. ":"")+"We’ve sent a 6-digit code to "+cand.p+" (+"+intl(cand.p)+"). Enter it below.";expiry(+j.expiresInSeconds||0);cool(60);bx[0].focus()})
- }).catch(function(e){showUnavail(errTxt(e));if(e&&e.status==429)cool(e.ra||60)})}
+ }).catch(function(e){var c=e&&e.code;showUnavail(errTxt(e),c=="too_many_attempts"?"later":(c=="recipient_blocked"||c=="invalid_phone_number"||c=="unsupported_number_type")?"change":"");if(e&&e.status==429&&c!="too_many_attempts")cool(e.ra||60)})}
 function startOtp(){tries=0;cand.sp=null;clearBoxes();$("opv").classList.toggle("hide",!PREVIEW);$("opv").textContent=PREVIEW?"PREVIEW ONLY: no SMS is sent and any 6 digits are accepted. This is not secure.":"";sc("otp");sendCode()}
-$("ors").onclick=function(){tries=0;clearBoxes();sendCode()};
+$("ors").onclick=function(){if(orsMode=="change"){orsMode="";sc("auth");return}tries=0;clearBoxes();sendCode()};
 $("osk").onclick=function(){clearInterval(cdt);clearInterval(edt);finish({n:cand.n,p:cand.p})};
 $("och").onclick=function(){clearInterval(cdt);clearInterval(edt);sc("auth")};
 $("ovb").onclick=function(){var c=bx.map(function(e){return e.value}).join("");
