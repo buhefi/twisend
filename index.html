@@ -285,7 +285,7 @@ body.hasib{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 <section id="stats" class="hide"><div class="st3" id="st3"></div></section>
 <h2 class="sh">Our services</h2>
 <div class="sv">
-<div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h3>Parcel Delivery</h3><p>Parcels, packages and documents, from home to home or across town.</p><small class="from">From <b id="frp">KSh 150</b></small><button class="go" data-b="parcel">BOOK NOW</button></div>
+<div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h3>Parcel Delivery</h3><p>Parcels, packages and documents, from home to home or across town.</p><small class="from">From <b id="frp">KSh 160</b></small><button class="go" data-b="parcel">BOOK NOW</button></div>
 <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1 13H6z"/><path d="M9 7a3 3 0 016 0"/></svg></div><h3>Errands</h3><p>Market and shop runs, pick-ups and drop-offs, so you can get on with your day.</p><small class="from">From <b>KSh 200</b></small><button class="go" data-b="errand">BOOK NOW</button></div>
 <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4l9-1.5V21M13 9h7v12M3 21h18M8 8h1.5M8 12h1.5M8 16h1.5M16 13h1.5M16 17h1.5"/></svg></div><h3>Business Deliveries</h3><p>Single or repeat deliveries for shops, and bulk drops of 5 to 15 parcels.</p><small class="from">From <b>KSh 100</b> per parcel in bulk</small><button class="go" data-b="biz">BOOK NOW</button></div></div>
 
@@ -331,11 +331,11 @@ body.hasib{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 <div class="tabs"><button id="tp" class="on">📦 Parcel delivery</button><button id="te">🛍️ Run an errand</button></div>
 <div id="pf">
 <div class="row"><div><label>Number of parcels</label><input id="n" type="number" min="1" max="15" value="1" inputmode="numeric"></div>
-<div id="wt"><label>Parcel weight</label><select id="w"></select></div></div>
+<div id="wt"><label for="w">Parcel weight</label><select id="w"></select><p class="note" style="margin:6px 0 0">Heavier than 100 kg? <a href="https://wa.me/254716773258" target="_blank" rel="noopener" style="color:var(--or);font-weight:800">WhatsApp us for a custom quote</a>.</p></div></div>
 <p class="note" id="wnote"></p>
 <div id="bk" class="hide"><p class="note">Bulk: 5 to 15 parcels, up to 5 kg each, KSh 100 per parcel. First 10 km included, then KSh 10 per extra km (charged once per trip, not per parcel). One pick-up and one drop-off.</p>
 </div>
-<p class="note" id="hpw"><b>How your price works:</b> base price for your parcel weight, plus any extra distance. You see the total before you confirm.</p>
+<p class="note" id="hpw"><b>How your price works:</b> base price for your parcel weight, plus any distance after the first 3 km, rounded up to the nearest KSh 5. Distance is measured by road, avoiding toll roads. Waiting charges apply only if the rider waits longer than the free time. You see the total before you confirm.</p>
 <div id="dwrap"><div id="dst" class="note" style="font-weight:700" aria-live="polite"></div><div id="dmt" class="note"></div></div>
 </div>
 <div id="ef" class="hide"><label>Quick errand types</label>
@@ -411,7 +411,8 @@ function f(){var t=(performance.now()-T0)/1000;
   gl.setAttribute("opacity",Math.sin(Math.min(1,k*1.3)*Math.PI)*.95);rg.setAttribute("r",8+k*46);rg.setAttribute("opacity",Math.max(0,.9-k*1.05));tr.style.opacity=Math.max(0,1-k*1.4)}
  if(t<D+.05)requestAnimationFrame(f)}
 requestAnimationFrame(f)})();
-var WB=[["Up to 3 kg",150,10,10],["3.1 – 10 kg",230,10,10],["10.1 – 20 kg",330,10,10],["20.1 – 30 kg",450,10,10],["30.1 – 50 kg",600,10,10],["50.1 – 75 kg",800,10,10],["75.1 – 100 kg",1000,10,10],["100.1 – 250 kg",1500,9.5,30],["250.1 – 500 kg",2200,9.5,30],["500.1 – 750 kg",3000,9.5,30],["750.1 – 1,000 kg",3800,9.5,30],["1,000.1 – 1,500 kg",4500,9.4,45],["1,500.1 – 2,000 kg",5500,9.4,45],["2,000.1 – 3,000 kg",7000,9.4,45],["3,000.1 – 4,000 kg",9000,9.4,45],["4,000.1 – 5,000 kg",11000,9.4,45]];
+var WB=[["Up to 50 kg (Standard Boda — from KSh 160)",160,3,25],["50 – 100 kg (Heavy Load — from KSh 200)",200,3,30]];
+var TIER=["standard","heavy"],WAIT_NOTE="First 10 min at pick-up and 15 min at drop-off are free, then KSh 3 per minute (billed to the sender).";
 var NUM="254716773258";
 var $=function(i){return document.getElementById(i)},mode="p",biz=false,price=0,desc="",user=null,msg="";
 var PAGES={
@@ -439,9 +440,9 @@ document.addEventListener("click",function(e){var a=e.target.closest("[data-n],[
 (function(){var h=document.querySelector("#nl img"),f=document.getElementById("ftlogo");if(h&&f)f.src=h.src})();
 $("abk").onclick=function(){pend=null;sc("home")};$("sn").onclick=function(){book()};$("nl").onclick=function(){nav("home")};
 
-$("w").innerHTML=WB.map(function(r,i){return'<option value="'+i+'">'+r[0]+" · KSh "+r[1].toLocaleString("en-KE")+'</option>'}).join("");
+$("w").innerHTML=WB.map(function(r,i){return'<option value="'+i+'">'+r[0]+'</option>'}).join("");
 function okPhone(p){return/^(\+?254|0)[17]\d{8}$/.test(p.replace(/[\s-]/g,""))}
-var role="individual",prof={role:"individual",biz:"",loc:"",saved:false},errType="Shop & Market Pickups",distKm=null,dTok=0,dTm=null,dCache={},distApprox=false,distGeo=null;
+var role="individual",prof={role:"individual",biz:"",loc:"",saved:false},errType="Shop & Market Pickups",distKm=null,dTok=0,dTm=null,dCache={},distApprox=false,distGeo=null,distQuote=null;
 var ERRT=["Shop & Market Pickups","Shopping & Restocks","Parcel & Matatu Pickups","Documents & Pharmacy Runs","Other errands (etc.)"];
 var ROLEL={individual:"Individual",shop:"Shop",wholesaler:"Wholesaler"};
 function kes(x){return "KSh "+Math.round(x).toLocaleString("en-KE")}
@@ -459,18 +460,21 @@ function calc(){
  var bulk=n>1;$("wt").classList.toggle("hide",bulk);$("bk").classList.toggle("hide",!bulk);
  var base,rate=10,incl=10,lab;
  if(bulk){base=n*100;lab="Bulk parcel charges: "+n+" × "+kes(100)}
- else{var r=WB[+$("w").value];base=r[1];incl=r[2];rate=r[3];lab="Parcel delivery ("+r[0].charAt(0).toLowerCase()+r[0].slice(1)+")"}
- var rows=[],km=distKm,total=base,sub,incTxt="First "+incl+" km";
+ else{var r=WB[+$("w").value];base=r[1];incl=r[2];rate=r[3];lab="Parcel delivery ("+r[0].split(" (")[0].toLowerCase().replace(/^up to/,"up to")+")"}
+ var rows=[],km=distKm,total=base,sub,incTxt="First "+incl+" km",single=!bulk;
  if(km!==null)rows.push(["Delivery distance",km+" km"+(distApprox?" (approx.)":"")]);
  rows.push([lab,kes(base)]);
  if(km!==null){rows.push([incTxt,"FREE","free"]);
-  var ex=Math.round(Math.max(0,km-incl)*10)/10,fee=Math.round(ex*rate);
+  var kT=Math.round(km*10),exT=Math.max(0,kT-incl*10),ex=exT/10,fee=Math.round(exT*rate/10),raw=base*10+exT*rate;
   if(ex>0){rows.push(["Additional distance",km+" km − "+incl+" km = "+ex+" km"]);rows.push(["Distance charges",ex+" km × "+kes(rate)+" = "+kes(fee)])}
   else rows.push(["Additional distance","0 km"]);
-  total=base+fee;sub=km+" km"+(distApprox?" (approx.)":"")+(ex>0?" · +"+kes(fee)+" distance":" · first "+incl+" km included");
+  total=single?Math.ceil(raw/50)*5:base+fee;
+  if(single&&total!==base+fee)rows.push(["Rounded up to nearest KSh 5",kes(total)]);
+  sub=km+" km"+(distApprox?" (approx.)":"")+(ex>0?" · +"+kes(fee)+" distance":" · first "+incl+" km included");
   Q.waTotal=kes(total)+(distApprox?" (distance approximate, confirmed on WhatsApp)":"")}
  else{rows.push(["Distance charges",distState=="loading"?"Calculating…":distState=="fail"?"Confirmed on WhatsApp":"Enter pick-up and drop-off"]);
   sub=distState=="loading"?"Calculating distance…":"Plus distance charges after the first "+incl+" km";Q.waTotal=kes(base)+" + distance charges (confirmed on WhatsApp)"}
+ if(single)rows.push(["Waiting time",WAIT_NOTE]);
  price=total;desc=rows.map(function(x){return x[0]+": "+x[1]}).join(" | ");
  renderQ(rows,kes(total)+(km===null?"+":""),sub,"TOTAL DELIVERY FEE")}
 function setMode(m){mode=m;$("tp").classList.toggle("on",m=="p");$("te").classList.toggle("on",m=="e");
@@ -494,17 +498,29 @@ function hav(a,b){var R=6371,d=Math.PI/180,x=(b[1]-a[1])*d,y=(b[0]-a[0])*d,h=Mat
 function route(a,b){return fj("https://router.project-osrm.org/route/v1/driving/"+a[0]+","+a[1]+";"+b[0]+","+b[1]+"?overview=false").then(function(j){if(!j.routes||!j.routes[0])throw new Error("nr");return{km:j.routes[0].distance/1000,approx:false}})
  .catch(function(){return{km:hav(a,b)*1.3,approx:true}})}
 var dKey="";
+/* Distance is calculated on our server (Supabase Edge Function fare-quote: Google Routes API, avoidTolls, region KE).
+   It returns a quote_id; the database prices the parcel from that quote, so the browser cannot change the fare. */
+function quoteDist(p,d){var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);
+ return fetch(SUPABASE_URL.replace(/\/$/,"")+"/functions/v1/fare-quote",{method:"POST",signal:c.signal,headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({pickup:p,dropoff:d})})
+  .then(function(r){clearTimeout(t);if(!r.ok)throw new Error("http");return r.json()},function(e){clearTimeout(t);throw e})
+  .then(function(j){if(!j||!j.quote_id||!(j.distance_km>=0))throw new Error("bad");return j})}
 function distNow(){clearTimeout(dTm);if(mode!="p")return;
  var p=$("pk").value.trim(),d=$("dp").value.trim();
  if(p.length<3||d.length<3){dTok++;distKm=null;distApprox=false;distState="idle";dKey="";$("dst").textContent="Enter the pick-up and drop-off locations and we will calculate the distance for you.";$("dmt").textContent="";calc();return}
- if(distState=="ok"&&dKey===p+"|"+d&&distKm!==null){calc();return}
+ if(distState=="ok"&&dKey===p+"|"+d&&distKm!==null){calc();return}distQuote=null;
  distKm=null;distState="loading";$("dst").textContent="⏳ Calculating distance…";$("dmt").textContent="";calc();
  dTm=setTimeout(function(){var tok=++dTok;
-  geo(p).then(function(gp){return geo(d).then(function(gd){return{gp:gp,gd:gd}})}).then(function(g){return route(g.gp.c,g.gd.c).then(function(r){return{g:g,r:r}})})
-  .then(function(o){if(tok!=dTok)return;var km=Math.round(o.r.km*10)/10;distKm=km;distApprox=o.r.approx;distState="ok";dKey=p+"|"+d;distGeo={k:p+"|"+d,p:o.g.gp.c,d:o.g.gd.c};
-   $("dmt").textContent="📍 Pick-up matched: "+o.g.gp.n+"  →  Drop-off matched: "+o.g.gd.n;
-   $("dst").textContent=(o.r.approx?"Approximate distance: about ":"Road distance: ")+km+" km"+(o.r.approx?" (map route unavailable, estimated in a straight line). ":". ")+"Final distance is confirmed on WhatsApp."+(km>60?" That looks far. Please check the pick-up and drop-off locations.":"");calc()})
-  .catch(function(){if(tok!=dTok)return;distKm=null;distApprox=false;distState="fail";$("dmt").textContent="";$("dst").textContent="We could not work out the distance automatically (location not found, or the map service is busy). We will confirm the distance charges with you on WhatsApp. You can still book.";calc()})},900)}
+  quoteDist(p,d).then(function(q){if(tok!=dTok)return;var km=Math.round(q.distance_km*10)/10;distKm=km;distApprox=false;distState="ok";dKey=p+"|"+d;distQuote=q.quote_id;
+   distGeo=(q.pickup&&q.dropoff)?{k:p+"|"+d,p:[q.pickup.lng,q.pickup.lat],d:[q.dropoff.lng,q.dropoff.lat]}:null;
+   $("dmt").textContent="🛣️ Route avoids toll roads such as the Nairobi Expressway.";
+   $("dst").textContent="Road distance: "+km+" km. "+(km>60?"That looks far. Please check the pick-up and drop-off locations.":"The price is checked again by our system when you book.");calc()})
+  .catch(function(){if(tok!=dTok)return;
+   /* server quote unavailable (no Google key yet, or service busy): estimate in the browser. This order is NOT price-verified; the team confirms it on WhatsApp. */
+   return geo(p).then(function(gp){return geo(d).then(function(gd){return route(gp.c,gd.c).then(function(r){return{gp:gp,gd:gd,r:r}})})}).then(function(o){if(tok!=dTok)return;
+    var km=Math.round(o.r.km*10)/10;distKm=km;distApprox=true;distState="ok";dKey=p+"|"+d;distQuote=null;distGeo={k:p+"|"+d,p:o.gp.c,d:o.gd.c};
+    $("dmt").textContent="📍 Pick-up matched: "+o.gp.n+"  →  Drop-off matched: "+o.gd.n;
+    $("dst").textContent="Approximate distance: about "+km+" km. Final distance and price are confirmed on WhatsApp."+(km>60?" That looks far. Please check the pick-up and drop-off locations.":"");calc()})})
+  .catch(function(){if(tok!=dTok)return;distKm=null;distApprox=false;distState="fail";distQuote=null;distGeo=null;$("dmt").textContent="";$("dst").textContent="We could not work out the distance automatically (location not found, or the map service is busy). We will confirm the distance charges with you on WhatsApp. You can still book.";calc()})},900)}
 ["n","w"].forEach(function(i){$(i).addEventListener("input",function(){calc()})});["pk","dp"].forEach(function(i){$(i).addEventListener("input",function(){distNow()})});
 /* saved details (Ordering as...) */
 function saveProf(){try{localStorage.setItem("tw_prof",JSON.stringify(prof))}catch(e){}}
@@ -638,6 +654,7 @@ $("send").onclick=function(){
   p_errand_type:er?errType.slice(0,50):null,p_fare_kes:Math.round(price)},
  old8=JSON.parse(JSON.stringify(pay));
  pay.p_receiver_name=er?(v("ec")||null):v("rn");pay.p_receiver_phone=er?null:v("rp");pay.p_distance_km=(!er&&distKm!==null)?distKm:null;pay.p_fare_details=desc;
+ if(!er&&!bulk){pay.p_load_tier=TIER[+$("w").value]||"standard";if(distQuote&&distState=="ok"&&dKey===v("pk")+"|"+v("dp"))pay.p_quote_id=distQuote}
  var fin=function(ref,warn){msg=ref?base.replace("*NEW TWISEND ORDER*","*NEW TWISEND ORDER*\n*Booking reference / tracking number: "+ref+"*"):base;$("wa").href="https://wa.me/"+NUM+"?text="+encodeURIComponent(msg);$("pv").textContent=msg;$("cm").textContent="";
   $("bref").textContent=ref?"Tracking number: "+ref:"";$("bref").classList.toggle("hide",!ref);$("bnote").classList.toggle("hide",!ref);$("trk2").classList.toggle("hide",!ref);$("bwn").textContent=warn||"";$("bwn").classList.toggle("hide",!warn);
   $("send").disabled=false;$("send").textContent="Review and send to WhatsApp";$("book").classList.add("hide");$("done").classList.remove("hide");$("done").scrollIntoView({behavior:"smooth"})};
@@ -651,7 +668,7 @@ $("cp2").onclick=function(){var ok=function(){$("cm").textContent="Copied. Paste
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(ok,fb)}else fb();
  function fb(){var t=document.createElement("textarea");t.value=msg;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){$("cm").textContent="Please press and hold the text below to copy it."}t.remove()}};
 
-function priceCards(){return'<div class="card"><h3>Standard delivery</h3><p class="note" style="margin:0">Priced by parcel weight. Your base price includes the first kilometres of the trip. After that, each extra km is charged at the rate shown. Total = base price + extra km × rate.</p><div class="t"><table><tr><th>Weight</th><th>Base price</th><th>Included</th><th>Extra km</th></tr>'+WB.map(function(r){return'<tr><td>'+r[0]+'</td><td>KSh '+r[1].toLocaleString("en-KE")+'</td><td>'+r[2]+' km</td><td>KSh '+r[3]+'</td></tr>'}).join("")+'</table></div><p class="note">Distance is measured from your pick-up to your drop-off. We never charge for the rider travelling to collect, or for the return trip.</p></div><div class="card"><h3>Bulk parcel delivery</h3><p class="note" style="margin:0">For 5 to 15 parcels, up to 5 kg each, one pick-up and one drop-off.</p><p style="margin:8px 0 2px"><b>Rate:</b> KSh 100 per parcel</p><p style="margin:2px 0 8px"><b>Distance:</b> first 10 km included, then KSh 10 per extra km, charged once per trip (not per parcel)</p><p class="note">Example: 10 parcels over 30 km = 10 × KSh 100 + 20 km × KSh 10 = KSh 1,200. The distance is calculated from your pick-up and drop-off.</p></div><div class="card"><h3>Run an errand</h3><p style="margin:4px 0 8px"><b>From KSh 200</b> · final cost and time confirmed on WhatsApp</p><p class="note" style="margin:0">Shop &amp; Market Pickups · Shopping &amp; Restocks · Parcel &amp; Matatu Pickups · Documents &amp; Pharmacy Runs · etc.</p></div><div class="card"><h3>How payment works</h3><p class="note" style="margin:0 0 8px;font-size:14px">Payment is split into two simple parts, so you always know what you owe.</p><p style="margin:8px 0;font-size:14px"><b>1. Your items or goods.</b> You pay the shop or seller directly, either at the shop or by M-Pesa to the seller. TWISEND does not collect payment for your goods.</p><p style="margin:8px 0 0;font-size:14px"><b>2. TWISEND’s service fee.</b> You pay our delivery or errand fee only after the task is completed, by M-Pesa or cash.</p></div>'}
+function priceCards(){return'<div class="card"><h3>Standard delivery</h3><p class="note" style="margin:0">Priced by parcel weight, up to 100 kg. Your base price includes the first 3 km. After that, each extra km is charged at the rate shown. Total = base price + extra km × rate, rounded up to the nearest KSh 5. Heavier than 100 kg? Ask us for a custom quote on WhatsApp.</p><div class="t"><table><tr><th>Weight</th><th>Base price</th><th>Included</th><th>Extra km</th></tr>'+WB.map(function(r){return'<tr><td>'+r[0]+'</td><td>KSh '+r[1].toLocaleString("en-KE")+'</td><td>'+r[2]+' km</td><td>KSh '+r[3]+'</td></tr>'}).join("")+'</table></div><p class="note">Distance is measured by road from your pick-up to your drop-off, avoiding toll roads such as the Nairobi Expressway. We never charge for the rider travelling to collect, or for the return trip.</p></div><div class="card"><h3>Waiting time</h3><p class="note" style="margin:0 0 8px">Waiting charges are billed to the sender (the person who booked), never to the recipient.</p><p style="margin:6px 0"><b>At pick-up:</b> first 10 minutes free, then KSh 3 per minute.</p><p style="margin:6px 0"><b>At drop-off:</b> first 15 minutes free, then KSh 3 per minute. This also applies if the recipient cannot be reached.</p><p class="note" style="margin:8px 0 0">If nobody answers at drop-off, we message you so you can call the recipient or tell us to leave the parcel with the gateman or security. A photo is taken as proof.</p></div><div class="card"><h3>Bulk parcel delivery</h3><p class="note" style="margin:0">For 5 to 15 parcels, up to 5 kg each, one pick-up and one drop-off.</p><p style="margin:8px 0 2px"><b>Rate:</b> KSh 100 per parcel</p><p style="margin:2px 0 8px"><b>Distance:</b> first 10 km included, then KSh 10 per extra km, charged once per trip (not per parcel)</p><p class="note">Example: 10 parcels over 30 km = 10 × KSh 100 + 20 km × KSh 10 = KSh 1,200. The distance is calculated from your pick-up and drop-off.</p></div><div class="card"><h3>Run an errand</h3><p style="margin:4px 0 8px"><b>From KSh 200</b> · final cost and time confirmed on WhatsApp</p><p class="note" style="margin:0">Shop &amp; Market Pickups · Shopping &amp; Restocks · Parcel &amp; Matatu Pickups · Documents &amp; Pharmacy Runs · etc.</p></div><div class="card"><h3>How payment works</h3><p class="note" style="margin:0 0 8px;font-size:14px">Payment is split into two simple parts, so you always know what you owe.</p><p style="margin:8px 0;font-size:14px"><b>1. Your items or goods.</b> You pay the shop or seller directly, either at the shop or by M-Pesa to the seller. TWISEND does not collect payment for your goods.</p><p style="margin:8px 0 0;font-size:14px"><b>2. TWISEND’s service fee.</b> You pay our delivery or errand fee only after the task is completed, by M-Pesa or cash.</p></div>'}
 $("prc").innerHTML=priceCards();
 /* ===== Promotions / announcements (add objects here: partner shops, offers, announcements) ===== */
 var ADS=[
@@ -688,7 +705,7 @@ function loadBanners(){if(!sbOn())return;
   var sig=JSON.stringify(rows);if(sig===BNSIG)return;BNSIG=sig;BN=rows;adi=0;renderAds()}).catch(function(){})}
 /* ===== Parcel tracking (reads the real order status through the track_parcel database function) ===== */
 var TR={timer:null,ref:""},TRI=10000;
-var SI={pending:'<path d="M6 4h12v17H6zM9 4h6v3H9zM9 12h6M9 16h4"/>',picked_up:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',in_transit:'<path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',delivered:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'};
+var SI={pending:'<path d="M6 4h12v17H6zM9 4h6v3H9zM9 12h6M9 16h4"/>',picked_up:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',in_transit:'<path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',delivered:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',arrived_pickup:'<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',arrived_dropoff:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>'};
 function fmtT(x){try{return new Intl.DateTimeFormat("en-KE",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Africa/Nairobi"}).format(new Date(x))}catch(e){return String(x)}}
 function trStop(){clearInterval(TR.timer);TR.timer=null}
 function openTrack(ref){sc("track");if(ref){$("trn").value=ref;doTrack(true)}else $("trn").focus&&setTimeout(function(){try{$("trn").focus()}catch(e){}},50)}
@@ -727,7 +744,7 @@ $("trl").addEventListener("click",function(e){if(e.target&&e.target.id=="trpb")l
 $("trl").addEventListener("keydown",function(e){if(e.target&&e.target.id=="trp"&&e.key=="Enter")lvSubmit()});
 function lvSubmit(){var p=$("trp").value.trim();if(!okPhone(p)){$("trpe").textContent="Enter a valid Kenyan phone number, e.g. 0712 345 678.";return}
  LV.phone=norm(p);LV.asking=false;$("trpb").disabled=true;lvFetch(true)}
-function lvTick(j){if(!j||!j.found||j.cancelled||(j.status!="picked_up"&&j.status!="in_transit")){lvHide();return}
+function lvTick(j){if(!j||!j.found||j.cancelled||!j.live){lvHide();return}
  LV.st=j.status;if(!lvPhone()){if(!LV.asking)lvAsk();return}
  if(LV.asking)return;
  if(document.hidden||$("track").classList.contains("hide"))return;
@@ -739,7 +756,7 @@ function lvFetch(manual){var ph=lvPhone(),ref=TR.ref;if(!ph||!ref||LV.busy)retur
   lvRender(r)},function(){LV.busy=false;if(manual&&$("trpb")){$("trpb").disabled=false;$("trpe").textContent="We could not load the map right now. Please check your connection and try again."}else if(LV.map||LV.built)lvChip()})}
 function lvAgo(a){return a<60?a+"s":a<3600?Math.floor(a/60)+" min":Math.floor(a/3600)+" h "+Math.floor(a%3600/60)+" min"}
 function lvAge(){return LV.age==null?null:LV.age+Math.max(0,Math.round((Date.now()-LV.t0)/1000))}
-function lvChip(){var c=$("lvs");if(!c)return;var a=lvAge(),cls,txt,stage=LV.st=="picked_up"?"has been picked up":"is in transit";
+function lvChip(){var c=$("lvs");if(!c)return;var a=lvAge(),cls,txt,stage=LV.st=="pending"?"is being collected":LV.st=="picked_up"?"has been picked up":"is in transit";
  if(a==null){cls="off";txt="Live location not available yet"}
  else if(a<60){cls="live";txt="Live · updated "+a+"s ago"}
  else if(a<300){cls="";txt="Location paused · last seen "+lvAgo(a)+" ago"}
