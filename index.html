@@ -316,7 +316,7 @@ body.hasib{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 /* ===== v6: 3-step wizard ===== */
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pick button,.spd button{padding:16px 10px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;text-align:center}
-.pick button.on,.spd button.on{border-color:var(--or);background:#fff4ea;color:var(--ink)}
+.pick button.on,.spd button.on,#book .tabs button.on{border-color:var(--or);background:var(--or);color:#fff}.spd button.on small{color:#fff;opacity:.95}
 .spd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.spd button{text-align:left;font-size:15px}.spd small{display:block;font-weight:600;color:var(--mut);font-size:12px;margin-top:4px;line-height:1.3}
 #book h2{margin:0 0 10px}#book label:first-child{margin-top:0}
 .stp{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
@@ -554,12 +554,18 @@ function totalTxt(){return qt?kes(qt.total):null}
 function getQuote(force){var body=qBody(),sig=JSON.stringify(body);$("bdg").textContent=badge();$("er").textContent="";$("rtry").classList.add("hide");
  if(!force&&qt&&sig==qSig&&qt.exp>Date.now()+120000){$("ftot").textContent="Total: "+kes(qt.total);$("send").disabled=false;return}
  qt=null;qSig=sig;var tok=++qTok;$("ftot").textContent="Total: …";$("send").disabled=true;
- var c=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(c)c.abort()},30000);
+ var c=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(c)c.abort()},45000);
  fetch(SUPABASE_URL.replace(/\/$/,"")+"/functions/v1/fare-quote",{method:"POST",signal:c?c.signal:undefined,headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"},body:sig})
- .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.error||"http"+r.status);return j})})
+ .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var x=new Error(j&&j.error||"http"+r.status);x.stop=j&&j.stop;throw x}return j})})
  .then(function(j){clearTimeout(tm);if(tok!=qTok)return;if(typeof j.total!="number"||!j.quote_id)throw new Error("bad");qt={id:j.quote_id,total:j.total,drop:j.dropoff_text,exp:Date.parse(j.expires_at)||Date.now()+36e5};$("ftot").textContent="Total: "+kes(qt.total);$("send").disabled=false})
- .catch(function(e){clearTimeout(tm);if(tok!=qTok)return;qt=null;$("ftot").textContent="Total: confirmed on WhatsApp";$("rtry").classList.remove("hide");$("send").disabled=false;
-  if(/too_many/.test(String(e&&e.message)))$("er").textContent="Too many requests. Please wait a minute."})}
+ .catch(function(e){clearTimeout(tm);if(tok!=qTok)return;qt=null;$("ftot").textContent="Total: not available yet";$("rtry").classList.remove("hide");$("send").disabled=false;
+  $("er").textContent=quoteErr(e)})}
+function quoteErr(e){var m=String(e&&e.message||""),par=S.svc=="parcel";
+ if(/too_many/.test(m))return"Too many price checks. Please wait a minute, then tap Try again.";
+ if(/address_not_found/.test(m)){var i=Number(e.stop)||0,w=i==0?(par?"the pick-up":(S.etype=="queue"?"where to queue":"where to go")):(isBulk()?"Drop "+i:(par?"the drop-off":"the delivery point"));
+  return"We couldn't find "+w+" on the map. Tap Back and add a nearby landmark or area (for example “Sarit Centre, Westlands”), then try again."}
+ if(/invalid_address|invalid_stops|invalid_parcels/.test(m))return"Some addresses look incomplete. Tap Back and check each address.";
+ return"We couldn't calculate the price right now. Tap Try again, or confirm and we'll send your total on WhatsApp."}
 $("rtry").onclick=function(){getQuote(true)};
 $("n2").onclick=function(){var v=function(i){return $(i).value.trim()},e=$("er2"),bad=function(m,id){e.textContent=m;if(id&&$(id))$(id).focus()};
  if(role!="individual"&&v("bnm").length<5)return bad("Add shop / business name & stall or floor.","bnm");
