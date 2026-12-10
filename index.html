@@ -389,7 +389,7 @@ body.hasib{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 <label>Number of parcels</label><input id="n" type="number" min="2" max="10" value="2" inputmode="numeric">
 <label>Pick-up slot</label><select id="bsl"></select>
 </div>
-<div id="whob"><div class="pills" id="whop"><button data-r="individual" class="on">Individual</button><button data-r="shop">Shop</button><button data-r="wholesaler">Wholesaler</button></div><input id="bnm" class="hide" maxlength="100" placeholder="Shop / business name &amp; stall or floor" autocomplete="organization"></div>
+<div id="whob"><div class="pills" id="whop"><button data-r="individual" class="on">Individual</button><button data-r="shop">Shop</button><button data-r="wholesaler">Wholesaler</button></div><input id="bnm" class="hide" maxlength="100" placeholder="Business name, stall / floor" autocomplete="organization"></div>
 <label id="pkL">Pick-up</label><textarea id="pk" placeholder="Area, building, landmark"></textarea>
 <div id="sgl"><label>Drop-off</label><textarea id="dp" placeholder="Area, building, landmark"></textarea>
 <div class="row"><div><label>Receiver name</label><input id="rn" autocomplete="off"></div><div><label>Receiver phone</label><input id="rp" type="tel" inputmode="tel"></div></div></div>
@@ -681,6 +681,7 @@ try{var s=localStorage.getItem("tw_user");if(s){user=JSON.parse(s);if(user&&user
 if(user&&!PREVIEW&&!remembered())user=null;
 $("send").onclick=function(){
  var v=function(i){return $(i).value.trim()},par=S.svc=="parcel",bulk=isBulk(),queue=!par&&S.etype=="queue";
+ if(qt&&qt.exp<Date.now()+60000){getQuote(true);$("er").textContent="Price updated, please check the total and confirm again.";return}
  if(!user||!okPhone(user.p)){$("er").textContent="Your phone number looks wrong. Tap Back, then change it.";return}
  if(!PREVIEW&&!remembered()){$("er").textContent="Please verify your phone number first. We will send you a code.";cand={n:user.n,p:user.p};pend=function(){book()};startOtp();return}
  $("er").textContent="";
