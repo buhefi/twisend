@@ -316,7 +316,7 @@ body.hasib{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 /* ===== v6: 3-step wizard ===== */
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pick button,.spd button{padding:16px 10px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;text-align:center}
-.pick button.on,.spd button.on,#book .tabs button.on{border-color:var(--or);background:var(--or);color:#fff}.spd button.on small{color:#fff;opacity:.95}
+.pick button.on,.spd button.on,#book .tabs button.on{border-color:var(--or);background:var(--or);color:#fff}.spd button.on small{color:#fff;opacity:.95}#dur button small{display:block;font-size:13px;font-weight:800;margin-top:2px}#dur button.on small{color:#fff;opacity:1}
 .spd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.spd button{text-align:left;font-size:15px}.spd small{display:block;font-weight:600;color:var(--mut);font-size:12px;margin-top:4px;line-height:1.3}
 #book h2{margin:0 0 10px}#book label:first-child{margin-top:0}
 .stp{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
@@ -406,9 +406,9 @@ body.hasib{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 </div>
 <div id="ef" class="hide">
 <div class="tabs"><button id="er_r" class="on">Running Errand</button><button id="er_q">Queuing Errand</button></div>
-<div id="runb"><div class="chips" id="rchips"></div><input id="rox" class="hide" maxlength="40" placeholder="Type your errand" autocomplete="off"></div>
+<div id="runb"><div class="chips" id="rchips"></div><label>Weight</label><div class="tabs" id="rwt"><button data-w="t1" class="on">Up to 50 kg</button><button data-w="t2">50–100 kg</button></div><input id="rox" class="hide" maxlength="40" placeholder="Type your errand" autocomplete="off"></div>
 <div id="qb" class="hide"><div class="chips" id="qchips"></div><input id="qox" class="hide" maxlength="40" placeholder="What to queue for (e.g. NTSA)" autocomplete="off">
-<label>Duration</label><div class="tabs" id="dur"><button data-d="half" class="on">Half-Day (4 hrs)</button><button data-d="full">Full-Day (8 hrs)</button></div></div>
+<label>Duration</label><div class="tabs" id="dur"><button data-d="half" class="on">Half Day (5 hrs)<small>KES 600</small></button><button data-d="full">Full Day (10 hrs)<small>KES 1,200</small></button></div><div class="note" id="qpr" style="font-weight:800;margin-top:6px">Fixed price: KES 600 · no waiting fees</div></div>
 <label id="elL">Go to</label><textarea id="el" placeholder="Shop, market, office, bank"></textarea>
 <label>Task</label><textarea id="et" placeholder="What should we do?"></textarea>
 <label id="edL">Deliver to</label><input id="ed2">
@@ -508,7 +508,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function kes(x){return "KES "+Math.round(x).toLocaleString("en-KE")}
 var ROLEL={individual:"Individual",shop:"Shop",wholesaler:"Wholesaler"};
 var RSUB=["Shopping","Pick & Drop","Others"],QPL=["KRA","Banks","Huduma","Others"];
-var S={svc:"parcel",ptype:"single",tier:"t1",speed:"standard",etype:"run",sub:"Shopping",qp:"KRA",dur:"half"},STOPS=[{a:"",n:"",p:"",c:1},{a:"",n:"",p:"",c:1}],qt=null,qSig="",qTok=0;
+var S={svc:"parcel",ptype:"single",tier:"t1",speed:"standard",etype:"run",sub:"Shopping",qp:"KRA",dur:"half",rt:"t1"},STOPS=[{a:"",n:"",p:"",c:1},{a:"",n:"",p:"",c:1}],qt=null,qSig="",qTok=0;
 function chipRow(id,arr,cur){$(id).innerHTML=arr.map(function(x){return'<button class="chip'+(x==cur?" on":"")+'" data-v="'+esc(x)+'">'+esc(x)+'</button>'}).join("")}
 function mark(box,attr,val){Array.prototype.forEach.call($(box).children,function(c){c.classList.toggle("on",c.dataset[attr]==val)})}
 function slots(){var h=new Date(Date.now()+10800000).getUTCHours(),o=[];if(h<16)o.push("Today, before 4:00 PM");o.push("Tomorrow morning");var cur=$("bsl").value;$("bsl").innerHTML=o.map(function(x){return"<option>"+x+"</option>"}).join("");if(o.indexOf(cur)>=0)$("bsl").value=cur}
@@ -519,7 +519,7 @@ function paint(){var par=S.svc=="parcel",bulk=par&&S.ptype=="bulk",q=!par&&S.ety
  $("psg").classList.toggle("hide",bulk);$("pbg").classList.toggle("hide",!bulk);$("sgl").classList.toggle("hide",bulk);$("stw").classList.toggle("hide",!bulk);
  mark("wtb","t",S.tier);mark("spd","s",S.speed);
  $("er_r").classList.toggle("on",!q);$("er_q").classList.toggle("on",q);$("runb").classList.toggle("hide",q);$("qb").classList.toggle("hide",!q);
- chipRow("rchips",RSUB,S.sub);chipRow("qchips",QPL,S.qp);mark("dur","d",S.dur);$("rox").classList.toggle("hide",S.sub!="Others");$("qox").classList.toggle("hide",S.qp!="Others");
+ chipRow("rchips",RSUB,S.sub);chipRow("qchips",QPL,S.qp);mark("dur","d",S.dur);mark("rwt","w",S.rt);$("qpr").textContent="Fixed price: "+(S.dur=="full"?"KES 1,200":"KES 600")+" · no waiting fees";$("rox").classList.toggle("hide",S.sub!="Others");$("qox").classList.toggle("hide",S.qp!="Others");
  $("elL").textContent=q?"Where to queue":"Go to";$("edL").textContent=q?"Deliver to (optional)":"Deliver to";
  var wb=$("whob"),anchor=par?$("pkL"):$("elL");if(wb.nextSibling!==anchor)anchor.parentNode.insertBefore(wb,anchor);
  mark("whop","r",role);$("bnm").classList.toggle("hide",role=="individual");if($("bnm").value!==(prof.biz||"")&&document.activeElement!==$("bnm"))$("bnm").value=prof.biz||"";
@@ -552,6 +552,7 @@ function qName(){return S.qp=="Others"?($("qox").value.trim()||"Others"):S.qp}
 function nPar(){return Math.max(2,Math.min(10,parseInt($("n").value)||2))}
 function stopN(t){return t.c=="all"?nPar():Math.max(1,parseInt(t.c)||1)}
 function stopQty(t){var k=stopN(t);return t.c=="all"?"All parcels ("+k+")":k+" parcel"+(k==1?"":"s")}
+$("rwt").onclick=function(e){var b=e.target.closest("button");if(b){S.rt=b.dataset.w;paint()}};
 $("dur").onclick=function(e){var b=e.target.closest("button");if(b){S.dur=b.dataset.d;paint()}};
 function saveProf(){try{localStorage.setItem("tw_prof",JSON.stringify(prof))}catch(e){}}
 var wzStep=1,WZL=["Service","Details","Confirm"];
@@ -565,10 +566,10 @@ function isBulk(){return S.svc=="parcel"&&S.ptype=="bulk"}
 function qBody(){var v=function(i){return $(i).value.trim()};
  if(S.svc=="parcel"){if(isBulk())return{service:"bulk",parcels:parseInt($("n").value)||2,pickup:v("pk"),drops:STOPS.map(function(t){return t.a.trim()})};
   return{service:"single",tier:S.tier,speed:S.speed,pickup:v("pk"),drops:[v("dp")]}}
- if(S.etype=="queue")return{service:"queue",tier:S.dur,pickup:v("el"),drops:v("ed2")?[v("ed2")]:[]};
- return{service:"run",pickup:v("el"),drops:[v("ed2")]}}
+ if(S.etype=="queue")return{service:"queue",tier:S.dur,pickup:v("el"),drops:[]};
+ return{service:"run",tier:S.rt,pickup:v("el"),drops:[v("ed2")]}}
 function badge(){if(S.svc=="parcel")return isBulk()?"Bulk multi-drop · "+(parseInt($("n").value)||2)+" parcels · Scheduled":"Single parcel · "+(S.speed=="express"?"Express":"Standard")+" · "+(S.tier=="t2"?"50–100 kg":"Up to 50 kg");
- return S.etype=="queue"?"Queuing errand · "+qName()+" · "+(S.dur=="full"?"Full-Day":"Half-Day"):"Running errand · "+rName()}
+ return S.etype=="queue"?"Queuing errand · "+qName()+" · "+(S.dur=="full"?"Full Day (10 hrs)":"Half Day (5 hrs)"):"Running errand · "+rName()+" · "+(S.rt=="t2"?"50–100 kg":"Up to 50 kg")}
 function totalTxt(){return qt?kes(qt.total):null}
 function orderText(tot){var v=function(i){return $(i).value.trim()},par=S.svc=="parcel",bulk=isBulk(),queue=!par&&S.etype=="queue",
  L=["*NEW TWISEND ORDER*",badge()+" · "+ROLEL[role],"","Customer: "+(user?user.n:"-"),"Phone: "+(user?user.p:"-")].concat(role!="individual"?["Business: "+v("bnm")]:[]).concat([""]);
@@ -735,7 +736,7 @@ $("send").onclick=function(){
    det.unshift("Parcels: "+body.parcels,"Slot: "+slot);rcv=STOPS[0].n.trim();rph=norm(STOPS[0].p);dr=STOPS.length>1?"Multi-drop ("+STOPS.length+"): "+STOPS.map(function(t){return t.a.trim()}).join(" > "):STOPS[0].a.trim();if(dr.length>300)dr=dr.slice(0,297)+"..."}
   else{dr=v("dp");rcv=v("rn");rph=norm(v("rp"));det.push("Receiver: "+rcv+" - "+rph,(S.speed=="express"?"Express":"Standard")+" · "+(S.tier=="t2"?"50-100 kg":"Up to 50 kg"))}
   det.unshift("Items: "+(v("it")||"-"))}
- else{pu=v("el");dr=v("ed2")||pu;rcv=v("ec")||null;errT=(queue?"Queuing: "+qName()+" "+(S.dur=="full"?"Full-Day":"Half-Day"):"Running: "+rName()).slice(0,50);
+ else{pu=v("el");dr=v("ed2")||pu;rcv=v("ec")||null;errT=(queue?"Queuing: "+qName()+" "+(S.dur=="full"?"Full Day":"Half Day"):"Running: "+rName()).slice(0,50);
   det.push("Task: "+v("et"),"Contact on arrival: "+(v("ec")||"-"))}
  var base=orderText(totShow);
  if(qt)dr=qt.drop;
