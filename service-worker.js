@@ -1,5 +1,5 @@
 /* TWISEND service worker – network-first for static files, never touches live data. */
-const CACHE = "twisend-static-v10";
+const CACHE = "twisend-static-v11";
 // Customer files only. staff.html is intentionally not pre-cached (staff open it in the browser).
 const PRECACHE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-192.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 

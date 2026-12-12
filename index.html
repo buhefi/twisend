@@ -324,7 +324,7 @@ body.hasib{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .stp .sh2 span button{border:0;background:none;color:var(--or);font-weight:800;font-size:13px;min-height:32px;padding:0 6px}
 .fb{text-align:center;border:2px solid var(--or);border-radius:18px;padding:20px 12px;background:#fff8f1;color:#1b1b1b}
 .bdg{display:inline-block;background:var(--or);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:6px 14px}
-.ftot{font-size:34px;font-weight:900;margin:14px 0 6px}.nwf{margin:0;font-weight:700;color:#0b5a2f}
+.cdw{text-align:left;margin:14px 0 4px;padding:12px;border:1px solid #f0c48a;border-radius:14px;background:#fff;font-size:15px;line-height:1.35}.cdw .dk{font-size:22px;font-weight:900;text-align:center;margin-bottom:6px}.cdw .pl{margin:8px 0 0}.cdw .pl b{display:block;font-size:13px;color:#6b4a1f;text-transform:uppercase;letter-spacing:.3px}.cdw .pl small{display:block;color:#666;font-size:12.5px}.cdw .cm{margin:8px 0 0;font-size:13px;color:#555}.cdw .ok{color:#0b5a2f;font-weight:800;text-align:center;margin-top:10px}.cdw .btn,.cdw .go{width:100%;box-sizing:border-box;margin:10px 0 0}#cdb{background:var(--or);color:#fff}.ftot{font-size:34px;font-weight:900;margin:14px 0 6px}.nwf{margin:0;font-weight:700;color:#0b5a2f}
 .fb .rq{margin-top:10px}
 .pills{display:flex;gap:8px;margin:10px 0 0}.pills button{flex:1;min-height:36px;padding:6px 4px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13px}
 .pills button.on{background:var(--or);border-color:var(--or);color:#fff}#bnm{margin-top:8px}
@@ -420,7 +420,7 @@ body.hasib{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 </section>
 
 <section id="s3" class="wzs hide">
-<div class="fb"><span class="bdg" id="bdg"></span><div class="ftot" id="ftot">Total: …</div><p class="qn hide" id="qnote">Finding the route on the map…</p><p class="nwf">No waiting fees.</p><button class="go o sm rq hide" id="rtry">Try again</button><a class="ewa hide" id="ewa" target="_blank" rel="noopener">Send to WhatsApp</a></div>
+<div class="fb"><span class="bdg" id="bdg"></span><div class="ftot" id="ftot">Total: …</div><p class="qn hide" id="qnote">Finding the route on the map…</p><div class="cdw hide" id="cdw"><div class="dk" id="cdk"></div><div id="cdp"></div><p class="cm">Check that these are the right places. If not, tap Change location and add the area or a landmark.</p><button class="btn" id="cdb" type="button">Confirm destination</button><div class="ok hide" id="cdo">✓ Destination confirmed</div><button class="go o" id="cdc" type="button">Change location</button></div><p class="nwf">No waiting fees.</p><button class="go o sm rq hide" id="rtry">Try again</button><a class="ewa hide" id="ewa" target="_blank" rel="noopener">Send to WhatsApp</a></div>
 <div class="err" id="er" role="alert"></div>
 <button class="btn" id="send">Confirm & send</button>
 <div class="wzn"><button class="go o" id="b3">Back</button></div>
@@ -578,19 +578,26 @@ function orderText(tot){var v=function(i){return $(i).value.trim()},par=S.svc=="
   else L.push("Drop-off: "+v("dp"),"Receiver: "+v("rn")+" – "+v("rp"));
   L.push("Items: "+(v("it")||"-"))}
  else{L.push((queue?"Queue at: ":"Go to: ")+v("el"),"Task: "+v("et"));if(v("ed2"))L.push("Deliver to: "+v("ed2"));L.push("Contact on arrival: "+(v("ec")||"-"))}
+ if(qt&&qt.km!=null)L.push("","Distance: "+qt.km.toFixed(1)+" km"+(cfmSig==qSig?" (destination confirmed)":""));
  L.push("","*Total: "+tot+"*","No waiting fees.","","Items/goods: customer pays directly (at the shop or via M-Pesa).","Service fee: paid AFTER the task is completed.","Area: Nairobi");
  return L.join("\n")}
 /* Emergency fallback: shown ONLY when the price could not be calculated. Opens WhatsApp with the full order. */
 function showEwa(on){var a=$("ewa");a.classList.toggle("hide",!on);
  if(on)a.href="https://wa.me/"+NUM+"?text="+encodeURIComponent(orderText("to be confirmed on WhatsApp (price could not be calculated online)").replace("*NEW TWISEND ORDER*","*NEW TWISEND ORDER – PRICE NEEDED*"))}
 $("ewa").addEventListener("click",function(){if(!qt)showEwa(true)});
-function getQuote(force){var body=qBody(),sig=JSON.stringify(body);$("bdg").textContent=badge();$("er").textContent="";$("rtry").classList.add("hide");showEwa(false);$("qnote").classList.add("hide");
- if(!force&&qt&&sig==qSig&&qt.exp>Date.now()+120000){$("ftot").textContent="Total: "+kes(qt.total);$("send").disabled=false;return}
+var cfmSig="";
+function cdShow(){var c=$("cdw");if(!qt||qt.km==null){c.classList.add("hide");return}
+ var ok=cfmSig==qSig;c.classList.remove("hide");$("cdk").textContent=(isBulk()?"Total route: ":"Distance: ")+qt.km.toFixed(1)+" km";
+ $("cdp").innerHTML=(qt.places||[]).map(function(x,i){var f=(x.found||"").trim(),t=(x.typed||"").trim(),lab=i==0?"Pick-up":(isBulk()?"Drop "+i:"Drop-off");
+  return'<div class="pl"><b>'+lab+'</b>'+esc(f||t)+(f&&t?'<small>You typed: '+esc(t)+'</small>':'')+'</div>'}).join("");
+ $("cdb").classList.toggle("hide",ok);$("cdo").classList.toggle("hide",!ok);$("send").disabled=!ok}
+function getQuote(force){var body=qBody(),sig=JSON.stringify(body);$("cdw").classList.add("hide");$("bdg").textContent=badge();$("er").textContent="";$("rtry").classList.add("hide");showEwa(false);$("qnote").classList.add("hide");
+ if(!force&&qt&&sig==qSig&&qt.exp>Date.now()+120000){$("ftot").textContent="Total: "+kes(qt.total);$("send").disabled=false;cdShow();return}
  qt=null;qSig=sig;var tok=++qTok;$("ftot").textContent="Total: calculating…";$("qnote").classList.remove("hide");$("send").disabled=true;
  var c=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(c)c.abort()},25000);
  fetch(SUPABASE_URL.replace(/\/$/,"")+"/functions/v1/fare-quote",{method:"POST",signal:c?c.signal:undefined,headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"},body:sig})
  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var x=new Error(j&&j.error||"http"+r.status);x.stop=j&&j.stop;throw x}return j})})
- .then(function(j){clearTimeout(tm);if(tok!=qTok)return;if(typeof j.total!="number"||!j.quote_id)throw new Error("bad");qt={id:j.quote_id,total:j.total,drop:j.dropoff_text,exp:Date.parse(j.expires_at)||Date.now()+36e5};$("qnote").classList.add("hide");$("ftot").textContent="Total: "+kes(qt.total);$("send").disabled=false})
+ .then(function(j){clearTimeout(tm);if(tok!=qTok)return;if(typeof j.total!="number"||!j.quote_id)throw new Error("bad");qt={id:j.quote_id,total:j.total,drop:j.dropoff_text,exp:Date.parse(j.expires_at)||Date.now()+36e5,km:typeof j.distance_km=="number"?j.distance_km:null,places:Array.isArray(j.places)?j.places:[]};$("qnote").classList.add("hide");$("ftot").textContent="Total: "+kes(qt.total);$("send").disabled=false;cdShow()})
  .catch(function(e){clearTimeout(tm);if(tok!=qTok)return;qt=null;$("qnote").classList.add("hide");$("ftot").textContent="Total: not available yet";$("rtry").classList.remove("hide");$("send").disabled=false;
   $("er").textContent=quoteErr(e);showEwa(true)})}
 function quoteErr(e){var m=String(e&&e.message||""),par=S.svc=="parcel",v=function(i){return $(i).value.trim()},wa=" Or tap Send to WhatsApp and we'll price it for you.";
@@ -602,6 +609,8 @@ function quoteErr(e){var m=String(e&&e.message||""),par=S.svc=="parcel",v=functi
  if(/abort/i.test(m)||(e&&e.name=="AbortError"))return"The map is taking too long to answer. Tap Try again."+wa;
  return"We couldn't calculate the price right now. Tap Try again."+wa}
 $("rtry").onclick=function(){getQuote(true)};
+$("cdb").onclick=function(){if(!qt)return;cfmSig=qSig;cdShow();$("er").textContent=""};
+$("cdc").onclick=function(){showStep(2)};
 $("n2").onclick=function(){var v=function(i){return $(i).value.trim()},e=$("er2"),bad=function(m,id){e.textContent=m;if(id&&$(id))$(id).focus()};
  if(role!="individual"&&v("bnm").length<5)return bad("Add shop / business name & stall or floor.","bnm");
  if(S.svc=="parcel"){
@@ -727,6 +736,7 @@ if(user&&!PREVIEW&&!remembered())user=null;
 $("send").onclick=function(){
  var v=function(i){return $(i).value.trim()},par=S.svc=="parcel",bulk=isBulk(),queue=!par&&S.etype=="queue";
  if(qt&&qt.exp<Date.now()+60000){getQuote(true);$("er").textContent="Price updated, please check the total and confirm again.";return}
+ if(qt&&qt.km!=null&&cfmSig!=qSig){$("er").textContent="Please check the distance and tap Confirm destination first.";return}
  if(!user||!okPhone(user.p)){$("er").textContent="Your phone number looks wrong. Tap Back, then change it.";return}
  if(!PREVIEW&&!remembered()){$("er").textContent="Please verify your phone number first. We will send you a code.";cand={n:user.n,p:user.p};pend=function(){book()};startOtp();return}
  $("er").textContent="";
