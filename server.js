@@ -252,7 +252,7 @@ async function sendSmsViaAfricasTalking(phone254, message) {
 }
 
 app.get("/", (req, res) => {
-  res.json({ ok: true, service: "twisend-otp-server", build: "2026-12-11-otp-fix", deviceSessions: true });
+  res.json({ ok: true, service: "twisend-otp-server", build: "2026-12-20-biz-portal", deviceSessions: true });
 });
 
 app.post("/api/otp/status", async (req, res) => {
@@ -592,6 +592,75 @@ app.post("/api/order-sms", async (req, res) => {
     logErr("[order-sms] failed:", err.message);
     return res.status(500).json({ error: "sms_failed" });
   }
+});
+
+
+/* ---------- TWISEND Business portal (approved businesses only) ----------
+   Every call must carry the phone + the device token issued after a correct OTP. Only then does the server call the
+   biz_* database functions (callable by service_role only). A phone number alone never reads or writes business data. */
+const BIZ_ERRORS = [
+  ["not_approved", 403, "NOT_APPROVED", "Your business account is not approved yet."],
+  ["already_registered", 409, "ALREADY_REGISTERED", "This phone number already has a business account."],
+  ["invalid_phone", 400, "INVALID_PHONE", "Please enter a valid Kenyan phone number (07..., 01... or +254...)."],
+  ["invalid_business_name", 400, "INVALID_BUSINESS_NAME", "Please enter your business name."],
+  ["invalid_contact_name", 400, "INVALID_CONTACT", "Please enter the contact person's name."],
+  ["invalid_address", 400, "INVALID_ADDRESS", "Please enter your business pickup address."],
+  ["invalid_dropoff", 400, "INVALID_DROPOFF", "Please enter the delivery location."],
+  ["invalid_pickup_contact", 400, "INVALID_PICKUP_CONTACT", "Please enter the pickup contact person's name."],
+  ["invalid_pickup", 400, "INVALID_PICKUP", "Please enter the pickup location."],
+  ["invalid_recipient", 400, "INVALID_RECIPIENT", "Please enter the recipient's full name."],
+  ["invalid_item", 400, "INVALID_ITEM", "Please say what needs to be collected or delivered."],
+  ["invalid_instructions", 400, "INVALID_INSTRUCTIONS", "Instructions are too long (500 characters maximum)."],
+  ["invalid_kind", 400, "INVALID_KIND", "Unknown request type."],
+  ["too_many_requests", 429, "TOO_MANY", "Too many requests in the last hour. Please wait a little and try again."],
+];
+function bizFail(res, tag, err) {
+  const msg = String(err?.message || "");
+  for (const [needle, http, code, text] of BIZ_ERRORS) {
+    if (msg.includes(needle)) return res.status(http).json({ error: text, code });
+  }
+  logErr(`${tag} failed:`, msg);
+  return res.status(500).json({ error: "Something went wrong. Please try again.", code: "BIZ_FAILED" });
+}
+async function bizSession(req, res) {
+  const phone = normalizeKePhone(getPhoneInput(req.body));
+  const token = cleanToken(req.body?.deviceToken);
+  if (!phone) { res.status(400).json({ error: BAD_PHONE, code: "INVALID_PHONE" }); return null; }
+  let session = null;
+  try { session = await findDeviceSession(phone, token); } catch (e) { logErr("[biz] session check failed:", e.message); }
+  if (!session) { res.status(401).json({ error: "Please sign in again with your phone number.", code: "SESSION_INVALID" }); return null; }
+  return phone;
+}
+const bizRpc = (fn, args) => sbFetch(`rpc/${fn}`, { method: "POST", body: JSON.stringify(args) });
+const bz = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const bizRoute = (path, handler) =>
+  app.post(`/api/biz/${path}`, async (req, res) => {
+    const tag = `[biz/${path}]`;
+    try {
+      const phone = await bizSession(req, res);
+      if (!phone) return;
+      return res.json(await handler(phone, req.body || {}));
+    } catch (err) {
+      return bizFail(res, tag, err);
+    }
+  });
+bizRoute("me", async (phone) => ({ business: await bizRpc("biz_me", { p_phone: phone }) }));
+bizRoute("apply", async (phone, b) => ({
+  business: await bizRpc("biz_apply", {
+    p_phone: phone, p_business_name: bz(b.business_name, 120), p_contact_name: bz(b.contact_name, 100), p_pickup_address: bz(b.pickup_address, 300),
+  }),
+}));
+bizRoute("history", async (phone) => ({ requests: await bizRpc("biz_history", { p_phone: phone }) }));
+bizRoute("submit", async (phone, b) => {
+  const kind = b.kind === "collection_delivery" ? "collection_delivery" : "customer_order";
+  const r = await bizRpc("biz_submit", {
+    p_phone: phone, p_kind: kind,
+    p_pickup: bz(b.pickup, 300), p_pickup_contact_name: bz(b.pickup_contact_name, 100), p_pickup_contact_phone: bz(b.pickup_contact_phone, 30),
+    p_dropoff: bz(b.dropoff, 300), p_recipient_name: bz(b.recipient_name, 100), p_recipient_phone: bz(b.recipient_phone, 30),
+    p_item: bz(b.item, 500), p_instructions: bz(b.instructions, 500),
+  });
+  log(`[biz/submit] +${phone} ${kind} ref=${r?.ref}`);
+  return r;
 });
 
 app.listen(PORT, () => {
